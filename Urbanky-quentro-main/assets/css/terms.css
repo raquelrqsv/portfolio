@@ -1,0 +1,93 @@
+@import url(./footer.css);
+
+/* TERMS AND CONDITIONS */
+.terms-and-conditions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--size80-13);
+  flex-direction: column;
+  justify-content: center
+}
+
+.terms-and-conditions { width: 100% }
+
+.terms-and-conditions .container {
+  gap: var(--size60-13);
+  flex-direction: column;
+  padding-bottom: var(--size80-13)
+}
+
+.terms-and-conditions .container h2 {
+  text-align: center;
+  color: var(--text-primary)
+}
+
+.terms-and-conditions .container .content {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--size20-5);
+  justify-content: center
+}
+
+.terms-and-conditions .container .content .item {
+  padding: 0;
+  height: 50px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  width: min(360px, 100%);
+  justify-content: center;
+  color: var(--text-primary);
+  font-size: min(15px, 3.74vw);
+  transition: var(--transition);
+  border-radius: var(--size16-3);
+  background-color: var(--bg-card)
+}
+
+
+
+/* CHANGE COLLOR */
+/* Primary */
+.primary .terms-and-conditions .container h2 { color: var(--primary) }
+
+
+/* Secondary */
+.secondary .terms-and-conditions .container h2 { color: var(--secondary) }
+
+
+/* Ternary */
+.ternary .terms-and-conditions .container h2 { color: var(--ternary) }
+
+
+
+/* CONTROLLER HOVER */
+/* Primary */
+.desktop.primary .terms-and-conditions .container .content .item:hover {
+  color: var(--text-secondary);
+  background-color: var(--primary);
+  box-shadow: var(--shadow0005-primary),
+              var(--shadow0010-primary),
+              var(--shadow0015-primary)
+}
+
+
+/* Secondary */
+.desktop.secondary .terms-and-conditions .container .content .item:hover {
+  color: var(--text-secondary);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow0005-secondary),
+              var(--shadow0010-secondary),
+              var(--shadow0015-secondary)
+}
+
+
+/* Ternary */
+.desktop.ternary .terms-and-conditions .container .content .item:hover {
+  color: var(--text-secondary);
+  background-color: var(--ternary);
+  box-shadow: var(--shadow0005-ternary),
+              var(--shadow0010-ternary),
+              var(--shadow0015-ternary)
+}

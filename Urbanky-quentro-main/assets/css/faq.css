@@ -1,0 +1,109 @@
+@import url(./accordion.css);
+
+/* FAQ */
+.faq {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  flex-direction: column
+}
+
+.faq .container {
+  gap: var(--size80-13);
+  flex-direction: column;
+  width: min(800px, 100%);
+  padding: var(--size80-13) 10px
+}
+
+.faq .container .text {
+  display: flex;
+  text-align: center;
+  gap: var(--size24-5);
+  flex-direction: column
+}
+
+.faq .container .text h1 { font-size: var(--size60-13) }
+
+.faq .container h4 {
+  font-weight: 500;
+  color: var(--text-primary);
+  font-size: var(--size20-5)
+}
+
+.faq .container .accordion {
+  width: 100%;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  color: var(--text-primary)
+}
+
+.faq .container .accordion .details { border-bottom: solid 1px var(--bg-paper) }
+.faq .container .accordion .details summary { padding: var(--size20-5) 0 }
+
+.faq .container .accordion .details summary h4,
+.faq .container .accordion .details summary i { font-size: var(--size16-3-74) }
+
+.faq .container .accordion .details summary i { align-self: flex-start }
+
+
+
+
+/* CHANGE COLOR */
+/* Primary */
+.primary .faq .container .text h1 { color: var(--primary) }
+.primary .faq .container .accordion .details a,
+.primary .faq .container .accordion .details[open] summary {
+  color: var(--primary);
+  text-shadow: var(--shadow0005-primary)
+}
+
+/* Secondary */
+.secondary .faq .container .text h1 { color: var(--secondary) }
+.secondary .faq .container .accordion .details a,
+.secondary .faq .container .accordion .details[open] summary {
+  color: var(--secondary);
+  text-shadow: var(--shadow0005-secondary)
+}
+
+/* Ternary */
+.ternary .faq .container .text h1 { color: var(--ternary) }
+.ternary .faq .container .accordion .details a,
+.ternary .faq .container .accordion .details[open] summary {
+  color: var(--ternary);
+  text-shadow: var(--shadow0005-ternary)
+}
+
+
+
+
+/* CONTROLLER HOVER */  
+.desktop.primary .faq .container .accordion .details:hover summary {
+  color: var(--primary);
+  text-shadow: var(--shadow0005-primary)
+}
+
+.desktop.secondary .faq .container .accordion .details:hover summary {
+  color: var(--secondary);
+  text-shadow: var(--shadow0005-secondary)
+}
+
+.desktop.ternary .faq .container .accordion .details:hover summary {
+  color: var(--ternary);
+  text-shadow: var(--shadow0005-ternary)
+}
+
+
+
+
+/* RESPONSIVE */
+@media screen and (min-width: 550px) {
+  .faq .container .accordion .details summary i { align-self: center }
+}
+
+@media screen and (min-width: 670px) {
+
+  .faq .container .accordion .details summary h4,
+  .faq .container .accordion .details summary i { font-size: var(--size20-5) }
+}

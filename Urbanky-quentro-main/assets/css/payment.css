@@ -1,0 +1,971 @@
+@import url(./shop/credit-card.css);
+
+.payment {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--size80-13);
+  flex-direction: column;
+  color: var(--text-primary);
+  margin-bottom: var(--size80-13)
+}
+
+.payment article {
+  top: 0;
+  height: 64px;
+  margin: auto;
+  position: absolute
+}
+
+.payment .container {
+  z-index: 0;
+  flex-wrap: wrap;
+  gap: var(--size24-5);
+  align-items: flex-start;
+  justify-content: center;
+  border-radius: var(--size16-5)
+}
+
+.payment .container .form-payment { color: var(--text-secondary)}
+
+.payment .container .form-payment .fields input {
+  height: 56px;
+  border-radius: 0;
+  padding: 12px 0 0;
+  box-sizing: border-box;
+  font-size: var(--size16-5);
+  background-color: transparent;
+  border-bottom: solid 1px var(--text-ternary)
+}
+
+.payment .container .form-payment .fields label {
+  left: 0;
+  top: 28px
+}
+
+.payment .container .form-payment .fields hr {
+  margin: 0;
+  width: 100%;
+  bottom: -.5px;
+  border-width: 2px;
+  position: absolute;
+  transform: scaleX(0);
+  transition: var(--transition);
+  border-color: var(--bg-default)
+}
+
+.payment .container .form-payment .fields input:focus~label,
+.payment .container .form-payment .fields input:valid~label { top: 10px }
+
+.payment .container .form-payment .fields input:focus~hr,
+.payment .container .form-payment .fields input:valid~hr { transform: scaleX(1) }
+
+.payment .container .form-payment .fields input:valid~hr { transform: scaleX(1) }
+
+.payment .container .summary,
+.payment .container .payment-method {
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  flex-direction: column;
+  border-radius: var(--size16-5);
+  background-color: var(--bg-paper)
+}
+
+.payment .container .summary .title,
+.payment .container .payment-method .title {
+  width: 100%;
+  font-weight: 700;
+  box-sizing: border-box;
+  padding: var(--size16-3);
+  background-color: var(--secondary);
+  text-shadow: 0 0 3px var(--bg-default);
+  border-top-left-radius: var(--size16-5);
+  border-top-right-radius: var(--size16-5)
+}
+
+.payment .container .summary {
+  width: 100%;
+  height: 100%;
+  /* justify-content: space-between; */
+  /* max-height: 630px */
+}
+
+.payment .container .summary .wrapper {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  /* overflow-y: auto */
+}
+
+.payment .container .summary .wrapper .ticket {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size16-3);
+  box-sizing: border-box;
+  padding: var(--size16-3);
+  color: var(--text-ternary );
+  justify-content: space-between
+}
+
+.payment .container .summary .wrapper .ticket .image {
+  height: 100px;
+  min-width: 100px;
+  border-radius: 50%;
+  background-size: 100%;
+  background-position: center;
+  background-color: var(--disabled)
+}
+
+.payment .container .summary .wrapper .ticket .details {
+  display: flex;
+  text-align: right;
+  gap: var(--size16-5);
+  align-items: flex-end;
+  flex-direction: column;
+  font-size: var(--size16-3-74);
+  width: calc(100% - (var(--size16-3)) - 100px)
+}
+
+.payment .container .summary .wrapper .ticket .details .info {
+  gap: 2px;
+  width: max-content;
+  display: flex;
+  text-align: inherit;
+  box-sizing: border-box;
+  flex-direction: column
+}
+
+.payment .container .summary .wrapper .ticket .details .info .date {
+  width: 100%;
+  color: inherit;
+  font-size: 14px;
+  margin-top: 11px;
+  text-align: inherit
+}
+
+.payment .container .summary .wrapper .ticket .details .info .date:first-child { margin-top: 0 }
+
+.payment .container .summary .wrapper .ticket .details .info .place {
+  gap: 4px;
+  display: flex;
+  align-items: center
+}
+
+.payment .container .summary .wrapper .ticket .details .info .place span { color: var(--secondary) }
+
+.payment .container .summary .wrapper .ticket .details .info .place .type {
+  display: flex;
+  color: inherit;
+  margin-top: 2px;
+  font-weight: 500;
+  font-size: inherit
+}
+
+.payment .container .summary .wrapper .ticket .details .info .price {
+  display: flex;
+  font-weight: 500;
+  align-items: center;
+  justify-content: space-between
+}
+
+.payment .container .summary .wrapper .ticket .details .info .price .quantity,
+.payment .container .summary .wrapper .ticket .details .info .price .value {
+  color: inherit;
+  font-weight: 500;
+  font-size: inherit
+}
+
+.payment .container .summary .wrapper .ticket .values {
+  gap: 8px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  font-weight: 700;
+  text-align: justify;
+  align-items: center;
+  justify-content: flex-end;
+  color: var(--text-ternary)
+}
+
+.payment .container .summary .wrapper .ticket .values .rate {
+  color: inherit;
+  font-size: 14px
+}
+
+.payment .container .summary .wrapper .ticket .values .value {
+  color: inherit;
+  font-weight: 700;
+  font-size: var(--size20-5)
+}
+
+.payment .container .summary .wrapper::-webkit-scrollbar { width: 4px }
+.payment .container .summary .wrapper::-webkit-scrollbar-track { background-color: inherit }
+.payment .container .summary .wrapper::-webkit-scrollbar-thumb { background-color: #AAA }
+
+.payment .container .summary hr {
+  border: 0;
+  margin: 0;
+  width: 100%;
+  border-bottom: dashed 1px var(--text-ternary)
+}
+
+.payment .container .summary .end-summary {
+  width: 100%;
+  display: flex;
+  gap: var(--size20-5);
+  flex-direction: column;
+  justify-content: flex-end
+}
+
+.payment .container .summary .discount {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--size16-3);
+  box-sizing: border-box;
+  justify-content: flex-end;
+  padding: var(--size16-3) var(--size16-3) calc((var(--size16-3)) / 2)
+}
+
+.payment .container .summary .discount .coupon {
+  color: #999;
+  outline: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  width: min(276px, 100%);
+  border: 1px solid #999;
+  font-size: var(--size20-5);
+  background-color: var(--bg-paper)
+}
+
+.payment .container .summary .discount .apply {
+  font-weight: 500;
+  border-radius: 180px;
+  color: var(--bg-paper);
+  text-transform: uppercase;
+  background-color: var(--secondary);
+  text-shadow: 0 0 2px var(--bg-card);
+  box-shadow: var(--shadow0010-secondary)
+}
+
+.payment .container .summary .discount .coupon::placeholder {
+  opacity: 1;
+  color: var(--disabled);
+  transition: var(--transition)
+}
+
+.payment .container .summary .discount .coupon:focus::placeholder { opacity: 0 }
+
+.payment .container .summary .discount.disabled {
+  pointer-events: none;
+  color: var(--disabled)
+}
+
+.payment .container .summary .discount.disabled .coupon {
+  color: inherit;
+  border-color: var(--disabled)
+}
+
+.payment .container .summary .amount {
+  gap: 8px;
+  width: 100%;
+  color: #999;
+  display: flex;
+  align-items: flex-end;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc((var(--size16-3)) / 2) var(--size16-3) var(--size16-3)
+}
+
+.payment .container .summary .amount p {
+  color: inherit;
+  font-weight: inherit
+}
+
+.payment .container .summary .amount p:last-child span {
+  font-weight: 700;
+  font-size: var(--size30-6)
+}
+
+
+
+
+.payment .container .payment-method  {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  /* height: min(630px, calc(100vh - 80px)) */
+}
+
+.payment .container .payment-method .choice-method {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: relative;
+  gap: var(--size40-10);
+  box-sizing: border-box;
+  flex-direction: column;
+  padding: var(--size16-5);
+  color: var(--text-secondary)
+}
+
+.payment .container .payment-method .choice-method .steps {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  position: relative;
+  justify-content: space-between
+}
+
+.payment .container .payment-method .choice-method .steps .step {
+  z-index: 1;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  border-radius: 50%;
+  align-items: center;
+  color: var(--secondary);
+  justify-content: center;
+  transition: var(--transition);
+  background-color: var(--bg-paper);
+  border: 1px solid var(--secondary)
+}
+
+.payment .container .payment-method .choice-method .steps i { animation: disabled .75s ease-in forwards }
+
+.payment .container .payment-method .choice-method .steps .line {
+  top: 52%;
+  width: 99%;
+  height: 1px;
+  position: absolute;
+  box-sizing: border-box;
+  transition: var(--transition);
+  background-color: var(--secondary)
+}
+
+.payment .container .payment-method .choice-method .steps .line-current {
+  top: 52%;
+  width: 0;
+  height: 3px;
+  position: absolute;
+  box-sizing: border-box;
+  transition: var(--transition);
+  background-color: var(--secondary)
+}
+
+.payment .container .payment-method .choice-method .steps .step.active { border-width: 3px }
+.payment .container .payment-method .choice-method .steps .step.active i { animation: enabled .75s ease-in }
+
+.payment .container .payment-method .choice-method .steps .step.active:nth-child(1)~.line-current { width: 33% }
+.payment .container .payment-method .choice-method .steps .step.active:nth-child(2)~.line-current { width: 66% }
+.payment .container .payment-method .choice-method .steps .step.active:nth-child(3)~.line-current { width: 99% }
+
+@keyframes enabled {
+  0% { transform: scale(0) }
+  75% { transform: scale(3) }
+  100% { transform: scale(1) }
+}
+
+@keyframes disabled {
+  0% { transform: scale(1) }
+  25% { transform: scale(3) }
+
+  100% { transform: scale(0) }
+}
+
+.payment .container .payment-method .choice-method .info {
+  width: 100%;
+  text-align: center;
+  font-size: var(--size20-5);
+  margin-top: var(--size32-7-75)
+}
+
+.payment .container .payment-method .choice-method .choice {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  gap: var(--size20-5);
+  flex-direction: column
+}
+
+.payment .container .payment-method .choice-method .choice .btn,
+.payment .container .payment-method .choice-method .method .pix .btn.nextpay {
+  gap: 8px;
+  width: 100%;
+  border-radius: 180px;
+  color: var(--text-primary);
+  font-size: var(--size20-5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow0010-secondary)
+}
+
+.payment .container .payment-method .choice-method .choice .btn i { pointer-events: none }
+
+/* .payment .container .payment-method .choice-method .choice .btn-pix {
+  pointer-events: none;
+  color: var(--disabled);
+  background-color: var(--bg-paper);
+  box-shadow: 0 0 10px var(--disabled)
+} */
+
+.payment .container .payment-method .choice-method .method {
+  /* bottom: 0; */
+  width: 100%;
+  display: flex;
+  /* overflow-y: auto; */
+  position: absolute;
+  gap: var(--size30-6);
+  box-sizing: border-box;
+  flex-direction: column;
+  padding: var(--size16-5);
+  transform: translateX(100%);
+  transition: var(--transition);
+  background-color: var(--bg-paper);
+  top: calc(50px + (var(--size30-6)) + (var(--size32-7-75)))
+  /* height: calc(100% - ((var(--size16-5) * 3) + (40px + var(--size20-5)))) */
+}
+
+.payment .container .payment-method .choice-method .method h3 {
+  width: 100%;
+  color: #999;
+  text-align: center
+}
+
+.payment .container .payment-method .choice-method .method .pix,
+.payment .container .payment-method .choice-method .method .card {
+  width: 100%;
+  flex-grow: 1;
+  display: flex;
+  /* overflow: hidden; */
+  position: relative;
+  align-items: center;
+  gap: var(--size40-10);
+  box-sizing: border-box;
+  flex-direction: column
+}
+
+.payment .container .payment-method .choice-method .method .pix,
+.payment .container .payment-method .choice-method .method .card { height: 100% }
+
+.payment .container .payment-method .choice-method .method .pix .area-pix {
+  width: 90%;
+  display: flex;
+  margin-top: 10px;
+  align-items: center;
+  box-sizing: border-box;
+  flex-direction: column;
+  padding: var(--size20-5);
+  border-radius: var(--size16-5);
+  box-shadow: 0 0 8px var(--disabled)
+}
+
+.payment .container .payment-method .choice-method .method .pix .area-pix h4 { font-weight: 700 }
+.payment .container .payment-method .choice-method .method .pix .area-pix h4 span { color: var(--secondary) }
+
+.payment .container .payment-method .choice-method .method .pix .area-pix .qrcode { margin: 10px 0 }
+
+.payment .container .payment-method .choice-method .method .pix .area-pix .qrcode .loadQRC {
+  width: 96px;
+  height: 190px;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center
+}
+
+.payment .container .payment-method .choice-method .method .pix .area-pix .qrcode .loadQRC .generate {
+  font-size: 100px;
+  font-weight: 500;
+  color: var(--secondary)
+}
+
+.payment .container .payment-method .choice-method .method .pix .area-pix .qrcode .loadQRC .lines {
+  width: 45px;
+  height: 10px;
+  overflow: hidden;
+  position: relative
+}
+
+.payment .container .payment-method .choice-method .method .pix .area-pix .qrcode .loadQRC .line {
+  left: -100%;
+  width: 100%;
+  height: 10px;
+  position: absolute;
+  transition: var(--transition);
+  background-color: var(--secondary);
+  animation: move-line linear .75s infinite
+}
+
+.payment .container .payment-method .choice-method .method .pix .area-pix .qrcode .loadQRC .line:first-child { animation: move-line linear .75s infinite }
+
+.payment .container .payment-method .choice-method .method .pix .area-pix .favored {
+  width: 240px;
+  display: flex;
+  text-align: center;
+  align-items: center;
+  gap: var(--size20-5);
+  flex-direction: column
+}
+
+.payment .container .payment-method .choice-method .method .pix .area-pix .favored p { color: inherit }
+.payment .container .payment-method .choice-method .method .pix .area-pix .favored p span { font-weight: 700 }
+
+.payment .container .payment-method .choice-method .method .pix .area-pix .copy {
+  gap: 10px;
+  margin: 10px;
+  border-radius: 180px;
+  color: var(--secondary);
+  box-shadow: 0 0 8px var(--disabled)
+}
+
+.payment .container .payment-method .choice-method .method .pix .nextpay:disabled {
+  text-shadow: none;
+  color: var(--disabled);
+  background-color: var(--bg-paper);
+  box-shadow: 0 0 10px var(--disabled)
+}
+
+.payment .container .payment-method .choice-method .method .pix .instructions {
+  width: 100%;
+  gap: inherit;
+  display: flex;
+  flex-direction: column;
+  margin-top: var(--size32-7-75)
+}
+
+.payment .container .payment-method .choice-method .method .pix .instructions .stage {
+  gap: 12px;
+  width: 100%;
+  display: flex;
+  align-items: center
+}
+
+.payment .container .payment-method .choice-method .method .pix .instructions .stage div {
+  height: 48px;
+  display: flex;
+  min-width: 48px;
+  font-size: 24px;
+  font-weight: 700;
+  border-radius: 50%;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-primary);
+  background-color: var(--secondary)
+}
+
+.payment .container .payment-method .choice-method .method .pix .instructions .stage p { color: var(--text-secondary) }
+.payment .container .payment-method .choice-method .method .pix .instructions .stage strong { font-weight: 700 }
+
+.payment .container .payment-method .choice-method .method .card input[type=radio] {
+  margin: 0;
+  width: 32px;
+  height: 32px;
+}
+
+.payment .container .payment-method .choice-method .method .card .choice-card {
+  width: 90%;
+  display: flex;
+  /* overflow-y: auto; */
+  gap: var(--size20-5);
+  flex-direction: column
+}
+
+.payment .container .payment-method .choice-method .method .card .choice-card .saved-card {
+  gap: 8px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box
+}
+
+.payment .container .payment-method .choice-method .method .card .saved-card .info-card p {
+  color: #999;
+  font-weight: 500
+}
+
+.payment .container .payment-method .choice-method .method .card .saved-card .close {
+  cursor: pointer;
+  font-size: 18px;
+  align-self: flex-start;
+  color: var(--secondary)
+}
+
+.payment .container .payment-method .choice-method .method .card .choice-card .saved-card {
+  padding: 10px;
+  border-radius: 8px;
+  background-color: #EDEDED;
+  justify-content: space-between
+}
+
+.payment .container .payment-method .choice-method .method .card .choice-card .save-card {
+  min-height: 47px;
+  border-radius: 180px;
+  box-sizing: border-box;
+  color: var(--secondary);
+  justify-content: center;
+  font-size: var(--size20-5);
+  border: 1px solid var(--secondary)
+}
+
+.payment .container .payment-method .choice-method .method .card .choice-card .save-card.disabled { display: none }
+
+.payment .container .payment-method .choice-method .method .card .form-card,
+.payment .container .payment-method .choice-method .method .card .installments {
+  z-index: 1;
+  width: 100%;
+  display: flex;
+  position: absolute;
+  box-sizing: border-box;
+  transition: var(--transition);
+  background-color: var(--bg-paper);
+  transform: translateX(calc(100% + (var(--size20-5))))
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card {
+  height: auto;
+  flex-wrap: wrap;
+  gap: var(--size20-5);
+  justify-content: space-between
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields { height: 58px }
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields input {
+  padding: 24px 12px 12px;
+  border: 1px solid var(--bg-card);
+  background-color: var(--bg-paper)
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields:nth-child(3),
+.payment .container .payment-method .choice-method .method .card .form-card .fields:nth-child(4),
+.payment .container .payment-method .choice-method .method .card .form-card .fields:nth-child(5),
+.payment .container .payment-method .choice-method .method .card .form-card .fields:nth-child(6) { width: calc(50% - (var(--size20-5))) }
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields label {
+  cursor: text;
+  z-index: 1;
+  left: 12px;
+  color: var(--disabled);
+  top: calc((var(--size24-5) - ((var(--size24-5)) / 4)))
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields fieldset {
+  gap: 8px;
+  display: flex;
+  flex-direction: column
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields fieldset .radio {
+  width: 20px;
+  height: 20px;
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields fieldset label {
+  top: 6px !important;
+  left: calc(100% + 8px);
+  color: var(--text-secondary)
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields fieldset .radio:last-child {
+  pointer-events: none;
+  color: var(--disabled);
+  border-color: var(--disabled) !important
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields fieldset .radio:last-child label { color: var(--disabled) !important }
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields p {
+  height: 24px;
+  margin-top: 3px;
+  margin-left: 8px;
+  color: var(--disabled)
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields .switch {
+  width: 60px;
+  height: 24px;
+  padding: 2px;
+  cursor: pointer;
+  border: 1px solid;
+  position: relative;
+  border-radius: 30px;
+  box-sizing: border-box;
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields .switch .ball {
+  top: 1px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  position: absolute;
+  border-radius: 50%;
+  transition: var(--transition);
+  background-color: var(--bg-card)
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields .switch.disabled {
+  pointer-events: none;
+  border-color: var(--disabled)
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields .switch.disabled .ball { background-color: var(--disabled) }
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields .switch.active { border-color: var(--secondary) }
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields .switch.active .ball {
+  left: 36px;
+  background-color: var(--secondary)
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .fields input:focus~label,
+.payment .container .payment-method .choice-method .method .card .form-card .fields input:valid~label {
+  top: 10px;
+  font-size: .75em;
+  color: var(--secondary)
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card .add-card {
+  font-weight: 700;
+  margin: 0 auto 8px;
+  padding: 12px 24px;
+  height: max-content;
+  border-radius: 180px;
+  color: var(--text-primary);
+  font-size: var(--size20-5);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow0010-secondary)
+}
+
+.payment .container .payment-method .choice-method .method .card .installments {
+  height: auto;
+  flex-grow: 1;
+  /* overflow-y: auto; */
+  align-items: center;
+  flex-direction: column;
+}
+
+.payment .container .payment-method .choice-method .method .card .installments h5 { text-align: center }
+
+.payment .container .payment-method .choice-method .method .card .installments fieldset {
+  width: 90%;
+  display: flex;
+  flex-direction: column
+}
+
+.payment .container .payment-method .choice-method .method .card .installments fieldset .installment {
+  gap: 10px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  padding: var(--size20-5) 0;
+  justify-content: space-between;
+  border-bottom: solid 1px var(--bg-default)
+}
+
+.payment .container .payment-method .choice-method .method .card .installments fieldset .installment label { color: inherit }
+
+.payment .container .payment-method .choice-method .method .card .installments fieldset .installment label span,
+.payment .container .payment-method .choice-method .method .card .installments fieldset .installment span { font-weight: 700 }
+
+.payment .container .payment-method .choice-method .method .card .installments form.finish {
+  bottom: 200px;
+  width: 100%;
+  height: 100px;
+  display: flex;
+  position: absolute;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--size16-5);
+  background-color: var(--bg-paper)
+}
+
+.payment .container .payment-method .choice-method .method .card .installments form.finish .fields {
+  width: 50%;
+  height: 58px;
+  min-height: 58px
+}
+
+.payment .container .payment-method .choice-method .method .card .installments form.finish input {
+  padding: 24px 12px 12px;
+  border: 1px solid var(--bg-card);
+  background-color: var(--bg-paper)
+}
+
+.payment .container .payment-method .choice-method .method .card .installments form.finish input:focus~label,
+.payment .container .payment-method .choice-method .method .card .installments form.finish input:valid~label {
+  top: 10px;
+  font-size: .75em;
+  color: var(--secondary)
+}
+
+.payment .container .payment-method .choice-method .method .card .installments form.finish label {
+  z-index: 1;
+  left: 12px;
+  cursor: text;
+  color: var(--disabled);
+  top: calc((var(--size24-5) - ((var(--size24-5)) / 4)))
+}
+
+.payment .container .payment-method .choice-method .method .card .form-card.enabled,
+.payment .container .payment-method .choice-method .method .card .installments.enabled { transform: translateX(0) }
+
+.payment .container .payment-method .choice-method .method .card .submit,
+.payment .container .payment-method .choice-method .method .continue {
+  min-height: 47px;
+  border-radius: 180px;
+  color: var(--text-primary);
+  font-size: var(--size20-5);
+  background-color: var(--secondary);
+  text-shadow: 0 0 3px var(--bg-card);
+  box-shadow: var(--shadow0010-secondary)
+}
+
+.payment .container .payment-method .choice-method .method .card .submit {
+  width: 88%;
+  margin: 22px auto
+}
+
+.payment .container .payment-method .choice-method .method .continue {
+  width: 90%;
+  bottom: 20px;
+  margin: 0 auto;
+  position: relative;
+  transition: var(--transition)
+}
+
+/* .payment .container .payment-method .choice-method .method .continue:disabled {
+  text-shadow: none;
+  pointer-events: none;
+  color: var(--disabled);
+  background-color: var(--bg-paper);
+  box-shadow: var(--disabled-shadow);
+} */
+
+.payment .container .payment-method .choice-method .method .back {
+  gap: 8px;
+  color: inherit;
+  min-height: 20px;
+  width: max-content;
+  align-self: center
+}
+
+.payment .container .payment-method .choice-method ::-webkit-scrollbar { width: 4px }
+.payment .container .payment-method .choice-method ::-webkit-scrollbar-track { background: var(--bg-paper) }
+.payment .container .payment-method .choice-method ::-webkit-scrollbar-thumb { background: var(--disabled) }
+
+.payment .container .payment-method .choice-method .method.active { transform: translateX(calc(var(--size16-5) * -1)) }
+
+.payment .container .btn:disabled {
+  pointer-events: none;
+  border: none !important;
+  text-shadow: none !important;
+  color: var(--disabled) !important;
+  background-color: var(--bg-paper) !important;
+  box-shadow: 0 0 10px var(--disabled) !important
+}
+
+
+
+/* ANIMATIONS */
+@keyframes move-line {
+  0% { left: -100% }
+  100% { left: 100% }
+}
+
+
+
+/* CONTROLLER COLORS */
+/* Color primary */
+/* .primary .payment .container .summary .title,
+.primary .payment .container .payment-method .title { background-color: var(--primary) }
+
+.secondary .payment .container .summary .title,
+.secondary .payment .container .payment-method .title { background-color: var(--secondary) }
+
+.ternary .payment .container .summary .title,
+.ternary .payment .container .payment-method .title { background-color: var(--ternary) } */
+
+
+
+/* CONTROLLER HOVER */
+.desktop .payment .container .summary .discount .apply:hover,
+.desktop .payment .container .payment-method .continue:hover,
+.desktop .payment .container .payment-method .choice-method .choice .btn:hover,
+.desktop .payment .container .payment-method .choice-method .method .pix .area-pix .copy:hover,
+.desktop .payment .container .payment-method .choice-method .method .card .submit:hover,
+.desktop .payment .container .payment-method .choice-method .method .card .form-card .add-card:hover {
+  box-shadow: var(--shadow0005-secondary),
+              var(--shadow0010-secondary),
+              var(--shadow0015-secondary),
+              var(--shadow0020-secondary)
+}
+
+.desktop .payment .container .payment-method .choice-method .method .pix .area-pix .copy:hover {
+  color: var(--text-primary);
+  background-color: var(--secondary)
+}
+
+
+
+/* REPONSIVE */
+@media screen and (min-width: 520px) {
+  .payment .container .summary .amount {
+    flex-direction: row;
+    align-items: last baseline;
+  }
+}
+
+@media screen and (min-width: 620px) {
+  .payment .container .summary .wrapper .ticket .details {
+    text-align: left;
+    width: min(250px, 100%);
+    align-items: flex-start
+  }
+  
+  .payment .container .summary .wrapper .ticket .values {
+    width: max-content;
+    align-self: flex-end;
+    flex-direction: column
+  }
+  
+  .payment .container .summary .amount p { width: 100% }
+  .payment .container .summary .amount p:nth-child(1) { text-align: left }
+  .payment .container .summary .amount p:nth-child(2) { text-align: center }
+  .payment .container .summary .amount p:nth-child(3) { text-align: right }
+}
+
+@media screen and (min-width: 784px) {
+  .payment .container { flex-wrap: nowrap; }
+  .payment .container .summary { width: calc(70% - (var(--size16-5))) }
+
+  .payment .container .summary .wrapper .ticket .values {
+    text-align: right;
+    width: max-content;
+    align-self: flex-end;
+    align-items: flex-end;
+    flex-direction: column
+  }
+  
+  .payment .container .payment-method { width: 350px }
+}
+
+@media screen and (min-width: 784px) and (max-width: 889px) {
+  .payment .container .summary .wrapper .ticket { justify-content: space-between }
+
+  .payment .container .summary .wrapper .ticket .details {
+    text-align: right;
+    align-items: flex-end
+  }
+
+  .payment .container .summary .wrapper .ticket .details .info .place { justify-content: flex-end }
+
+  .payment .container .summary .wrapper .ticket .values {
+    width: 100%;
+    flex-direction: row;
+    justify-content: flex-end
+  }
+}

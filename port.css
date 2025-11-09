@@ -65,6 +65,18 @@ body {
         cursor: pointer;
     }
 
+
+   .cards{
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(24rem, 1fr)); /* cada card ≥ 24rem */
+  gap: 1.25rem;
+}
+.card{ min-height: 26rem; }
+.card-img-top{ height: 220px; object-fit: cover; }
+
+
+
+
     .bar {
         display: block;
         width: 25px;

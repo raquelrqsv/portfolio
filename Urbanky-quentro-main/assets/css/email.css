@@ -1,0 +1,50 @@
+@import url(./footer.css);
+
+/* EMAIL */
+.email {
+  width: 100%;
+  height: auto;
+  display: flex;
+  justify-content: center;
+  background-size: cover;
+}
+
+.email .container {
+  width: 100%;
+  display: flex;
+  max-width: 620px;
+  gap: min(32px, 6vw);
+  align-items: center;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100vh - (var(--height-banner)))
+}
+
+.email .container h1 { font-size: var(--size40-8-25) }
+
+.email .container h3 {
+  font-weight: 500;
+  color: var(--bg-paper);
+  font-size: var(--size24-5)
+}
+
+
+/* CHANGE COLOR */
+/* Color primary */
+.primary .email .container h1 { color: var(--primary) }
+
+/* Color secondary */
+.secondary .email .container h1 { color: var(--secondary) }
+
+/* Color ternary */
+.ternary .email .container h1 { color: var(--ternary) }
+
+
+
+/* CONTROLER HOVER */
+/* Primary */
+
+/* Secondary */
+
+/* Ternary */

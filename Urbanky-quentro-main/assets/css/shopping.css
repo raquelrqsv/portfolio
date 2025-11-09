@@ -1,0 +1,419 @@
+@import url(./shop/shopp-options.css);
+
+.shopping-cart {
+  width: 100%;
+  display: flex;
+  padding: 64px 0 0;
+  align-items: center;
+  gap: var(--size80-13);
+  flex-direction: column;
+  min-height: calc(100vh - 64px);
+  margin-bottom: var(--size80-13)
+}
+
+.shopping-cart .container {
+  height: 100%;
+  flex-wrap: wrap;
+  gap: var(--size20-5);
+  align-items: flex-start;
+}
+
+.shopping-cart .container .title {
+  width: 100%;
+  font-weight: 700;
+  box-sizing: border-box;
+  padding: var(--size16-3);
+  color: var(--text-primary);
+  background-color: var(--secondary);
+  text-shadow: 0 0 3px var(--bg-card);
+  border-top-left-radius: var(--size16-3);
+  border-top-right-radius: var(--size16-3)
+}
+
+.shopping-cart .container .content,
+.shopping-cart .container .summary {
+  width: 100%;
+  display: flex;
+  min-height: 224px;
+  box-sizing: border-box;
+  flex-direction: column;
+  transition: var(--transition);
+  border-radius: var(--size16-3);
+  background-color: var(--bg-paper)
+}
+
+.shopping-cart .container .content .events .event,
+.shopping-cart .container .summary .description {
+  width: 100%;
+  box-sizing: border-box;
+  color: var(--text-secondary)
+}
+
+.shopping-cart .container .content .events .event .info,
+.shopping-cart .container .summary .description .info {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column
+}
+
+
+
+/* CONTENT */
+.shopping-cart .container .content .events {
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  padding: 0 var(--size16-3)
+}
+
+.shopping-cart .container .content .events .event {
+  display: grid;
+  grid-gap: 8px;
+  align-items: center;
+  padding: var(--size16-3) 0;
+  grid-template-columns: 100px repeat(2, 1fr) 48px
+}
+
+.shopping-cart .container .content .events .event input[type="checkbox"] {
+  order: 0;
+  display: none
+}
+
+.shopping-cart .container .content .events .event .image {
+  order: 1;
+  width: 100px;
+  height: 100px;
+  grid-column: 1;
+  border-radius: 50%;
+  background-size: 100%;
+  background-position: center;
+  background-color: var(--disabled)
+}
+
+.shopping-cart .container .content .events .event .info {
+  gap: 4px;
+  order: 2;
+  width: 100%;
+  height: auto;
+  text-align: left;
+  grid-column: span 2
+}
+
+.shopping-cart .container .content .events .event .info .event-name { font-size: var(--size24-5) }
+
+.shopping-cart .container .content .events .event .info p span a {
+  font-size: 14px;
+  color: var(--bg-card);
+  text-decoration: underline
+}
+
+.shopping-cart .container .content .events .event .info .full-date {
+  color: inherit;
+  font-size: var(--size16-3-74)
+}
+
+.shopping-cart .container .content .events .event .choose {
+  order: 4;
+  margin-top: 10px;
+  grid-column: span 4;
+  box-sizing: border-box
+}
+
+.shopping-cart .container .content .events .event .choose .btn {
+  color: var(--secondary);
+  border-color: var(--secondary)
+}
+
+.shopping-cart .container .content .events .event .clear {
+  order: 3;
+  padding: 6px;
+  grid-column: 4;
+  align-self: center;
+  border-radius: 50%;
+  box-sizing: border-box;
+  justify-self: flex-end;
+  width: var(--size48-10);
+  height: var(--size48-10);
+  color: var(--text-primary);
+  background-color: var(--secondary)
+}
+
+.desktop .shopping-cart .container .content .events .event .clear {
+  color: var(--secondary);
+  background-color: var(--bg-paper);
+  border: solid 1px var(--secondary)
+}
+
+/* TICKETS */
+.shopping-cart .container .content .events .event .tickets-options {
+  order: 5;
+  grid-column: span 4;
+  justify-self: center;
+  width: min(500px, 100%)
+}
+
+/* Dates */
+.shopping-cart .container .content .events .event .tickets-options .wrapper .prev,
+.shopping-cart .container .content .events .event .tickets-options .wrapper .next {
+  color: var(--secondary);
+  background-color: var(--bg-paper)
+}
+
+.shopping-cart .container .content .events .event .tickets-options .wrapper .prev.disabled,
+.shopping-cart .container .content .events .event .tickets-options .wrapper .next.disabled { display: none }
+
+.shopping-cart .container .content .events .event .tickets-options .wrapper .dates { gap: 10px }
+
+.shopping-cart .container .content .events .event .tickets-options .wrapper .dates .date {
+  width: 50px;
+  height: 50px;
+  padding: 6px 0;
+  border: solid 0 var(--bg-paper);
+  background-color: var(--bg-paper);
+  transition: border .75s ease-in-out;
+  box-shadow: 0 2px 2px var(--disabled)
+}
+
+.shopping-cart .container .content .events .event .tickets-options .wrapper .dates .date .day,
+.shopping-cart .container .content .events .event .tickets-options .wrapper .dates .date.soon { font-size: 16px }
+
+.shopping-cart .container .content .events .event .tickets-options .wrapper .dates .date .week,
+.shopping-cart .container .content .events .event .tickets-options .wrapper .dates .date .month { font-size: 9px }
+
+.shopping-cart .container .content .events .event .tickets-options .wrapper .dates .date.soon {
+  cursor: default;
+  font-weight: 500;
+  justify-content: center
+}
+
+
+.shopping-cart .container .content .events .event .tickets-options .summary-boardings .summary-extra .extra .date,
+.shopping-cart .container .content .events .event .tickets-options .wrapper .dates .date.active { border: solid 2px }
+
+.shopping-cart .container .content .events .event .tickets-options .summary-boardings .summary-extra .extra,
+.shopping-cart .container .content .events .event .tickets-options .summary-boardings .summary-extra .extra .date,
+.shopping-cart .container .content .events .event .tickets-options .wrapper .dates .date.active { border-color: var(--secondary) }
+/* End Dates */
+
+/* Tickets - Boardings */
+.shopping-cart .container .content .events .event .tickets-options .icon { color: var(--secondary) }
+
+/* Boarding */
+.shopping-cart .container .content .events .event .tickets-options .summary-boardings .summary-extra .extra,
+.shopping-cart .container .content .events .event .tickets-options .summary-boardings .summary-extra .extra p { color: var(--bg-default) }
+
+.shopping-cart .container .content .events .event .tickets-options .summary-boardings .add-extra,
+.shopping-cart .container .content .events .event .tickets-options .summary-boardings .summary-extra .extra .summary-title,
+.shopping-cart .container .content .events .event .tickets-options .boardings .full-date,
+.shopping-cart .container .content .events .event .tickets-options .boardings .choice,
+.shopping-cart .container .content .events .event .tickets-options .boardings .passenger-quest { color: var(--secondary) }
+
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding .seat .field,
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding details,
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding .passenger .passenger-field input { border-color: var(--disabled) }
+
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding label,
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding .installments,
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding .passenger .pcd p { color: #777 }
+
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding [disabled] label { color: var(--disabled) }
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding [disabled] summary::after { background-color: var(--disabled) }
+
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding .passenger .pcd .checkbox input { border-color: #777 }
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding .passenger .pcd .checkbox input:checked { border-color: var(--secondary) }
+
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding .passenger .pcd .checkbox input:checked~div,
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding .passenger .submit { background-color: var(--secondary) !important }
+
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding .passenger .submit {
+  box-shadow: var(--shadow0005-secondary);
+}
+
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding details ul {
+  box-shadow: 0 0 8px #777;
+  background-color: var(--bg-paper)
+}
+
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding details ul li.active {
+  z-index: 1;
+  color: var(--text-primary);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow0005-secondary),
+              var(--shadow0010-secondary)
+}
+
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding details ul li.active label {
+  border: none;
+  color: var(--text-primary)
+}
+
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding details:focus { border-color: var(--secondary) }
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding .passenger .pcd .checkbox input:hover { box-shadow: none }
+.shopping-cart .container .content .events .event .tickets-options .boardings .boarding .passenger .submit:disabled { background-color: var(--bg-paper) !important }
+/* End Tickets and Boardings
+
+/* SEPARATIONS */
+.shopping-cart .container .content .events .hr { border-color: var(--disabled) }
+/* End Separations */
+
+
+/* SUMMARY */
+.shopping-cart .container .summary .description {
+  gap: 8px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: var(--size16-3)
+}
+
+.shopping-cart .container .summary .description .info { gap: var(--size20-5) }
+
+.shopping-cart .container .summary .description .info p {
+  display: flex;
+  color: inherit;
+  font-size: 14px
+}
+
+.shopping-cart .container .summary .description .info .products,
+.shopping-cart .container .summary .description .info .rate {
+  width: 100%;
+  display: flex;
+  flex-direction: column
+}
+
+.shopping-cart .container .summary .description .info .products .head,
+.shopping-cart .container .summary .description .info .rate .head { font-weight: 500 }
+
+.shopping-cart .container .summary .description .info .products .product-info,
+.shopping-cart .container .summary .description .info .rate .rate-info,
+.shopping-cart .container .summary .description .info .amount {
+  width: 100%;
+  display: flex;
+  margin-top: 8px;
+  align-items: center
+}
+
+.shopping-cart .container .summary .description .info .products .product-info,
+.shopping-cart .container .summary .description .info .rate .rate-info { justify-content: space-between }
+
+.shopping-cart .container .summary .description .info .amount {
+  padding: 10px 0;
+  justify-content: flex-end
+}
+
+.shopping-cart .container .summary .description .submit {
+  font-weight: 500;
+  font-size: 16px;
+  margin-top: 20px;
+  padding: 16px 8px;
+  border-radius: 180px;
+  background-color: var(--secondary);
+  box-shadow: var(--shadow0015-secondary)
+}
+/* End Summary */
+
+
+/* CONTROLLER HOVER */
+.shopping-cart .container .content .events .event .choose .btn.active,
+.desktop .shopping-cart .container .content .events .event .choose .btn:hover {
+  color: var(--text-primary);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow0005-secondary),
+              var(--shadow0010-secondary),
+              var(--shadow0015-secondary);
+}
+
+.desktop .shopping-cart .container .content .events .event .tickets-options .wrapper .dates .date:hover { border: solid 2px var(--secondary) }
+
+.shopping-cart .container .content .events .event .tickets-options .tickets .ticket .type .boarding details ul li label.active,
+.desktop .shopping-cart .container .content .events .event .tickets-options .boardings .boarding details ul li label:hover {
+  z-index: 1;
+  border: none;
+  color: var(--text-primary);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow0005-secondary),
+              var(--shadow0010-secondary)
+}
+
+.desktop .shopping-cart .container .content .events .event .clear:hover {
+  color: var(--text-primary);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow0005-secondary),
+              var(--shadow0010-secondary),
+              var(--shadow0015-secondary)
+}
+
+.desktop .shopping-cart .container .content .events .event .tickets-options .boardings .boarding .passenger .submit:hover {
+  box-shadow: var(--shadow0005-secondary),
+              var(--shadow0010-secondary)
+}
+/* End controller hover */
+
+
+
+/* RESPONSIVE */
+@media screen and (min-width: 650px) {
+  .shopping-cart .container .content .events .event { grid-template-columns: 100px repeat(2, 1fr) 48px }
+  .shopping-cart .container .content .events .event .info { grid-column: 2 }
+  
+  .shopping-cart .container .content .events .event .choose {
+    order: 3;
+    padding: 0;
+    grid-column: 3
+  }
+
+  .shopping-cart .container .content .events .event .clear {
+    order: 4;
+    grid-column: 4
+  }
+
+  .shopping-cart .container .content .events .event .tickets-options {
+    margin-left: 100px;
+    justify-self: flex-start
+  }
+}
+
+@media screen and (min-width: 784px) {
+  .shopping-cart .container .content { width: calc(100% - (var(--size16-5) + 360px)) }
+  .shopping-cart .container .summary { width: 350px }
+}
+
+@media screen and (min-width: 784px) and (max-width: 820px) {
+  .shopping-cart .container .content .events .event .tickets-options .tickets .ticket .type { grid-column: span 3 }
+  .shopping-cart .container .content .events .event .tickets-options .tickets .ticket .values { grid-column: 4 }
+
+  .shopping-cart .container .content .events .event .tickets-options .summary-boardings .extra .extra-info .buttons {
+    top: 0;
+    width: 100%;
+    position: relative
+  }
+}
+
+@media screen and (min-width: 784px) and (max-width: 1069px) {
+  .shopping-cart .container .content .events .event { grid-template-columns: 100px repeat(2, 1fr) 48px }
+  .shopping-cart .container .content .events .event .info { grid-column: span 2 }
+  
+  .shopping-cart .container .content .events .event .choose {
+    order: 4;
+    grid-column: span 4
+  }
+
+  .shopping-cart .container .content .events .event .clear { order: 3 }
+
+  .shopping-cart .container .content .events .event .tickets-options {
+    margin-left: 0;
+    justify-self: center
+  }
+
+  .shopping-cart .container .content .events .event .tickets-options .summary-tickets .product-info,
+  .shopping-cart .container .content .events .event .tickets-options .summary-boardings .product-info { align-items: flex-start }
+  
+  .shopping-cart .container .content .events .event .tickets-options .boardings .boarding .seat,
+  .shopping-cart .container .content .events .event .tickets-options .boardings .boarding .point,
+  .shopping-cart .container .content .events .event .tickets-options .boardings .boarding .trips-content { grid-column: span 2 }
+}

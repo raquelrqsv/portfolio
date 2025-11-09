@@ -1,0 +1,80 @@
+@import url(./footer.css);
+
+/* congratulations */
+.congratulations {
+  width: 100%;
+  height: auto;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  background-size: cover;
+}
+
+.congratulations .container {
+  width: 100%;
+  display: flex;
+  max-width: 620px;
+  gap: min(32px, 6vw);
+  align-items: center;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center;
+  height: calc(100vh - (var(--height-banner)))
+}
+
+.congratulations .container h1 { font-size: var(--size40-8-25) }
+
+.congratulations .container h3 {
+  font-weight: 500;
+  color: var(--bg-paper);
+  font-size: var(--size24-5)
+}
+
+.congratulations .container p a {
+  width: max-content;
+  position: relative
+}
+
+.congratulations .container p a hr {
+  width: 100%;
+  height: 1px;
+  position: absolute;
+  transform: scaleX(0);
+  transition: var(--transition)
+}
+
+
+
+/* ANIMATIONS */
+
+
+
+
+/* CHANGE COLOR */
+/* Color primary */
+.primary .congratulations .container h1,
+.primary .congratulations .container p a { color: var(--primary) }
+
+.primary .congratulations .container p a hr { background-color: var(--primary) }
+
+/* Color secondary */
+.secondary .congratulations .container h1,
+.secondary .congratulations .container p a { color: var(--secondary) }
+
+.secondary .congratulations .container p a hr { background-color: var(--secondary) }
+
+/* Color ternary */
+.ternary .congratulations .container h1,
+.ternary .congratulations .container p a { color: var(--ternary) }
+
+.ternary .congratulations .container p a hr { background-color: var(--ternary) }
+
+
+
+/* CONTROLER HOVER */
+.desktop .congratulations .container p a:hover hr { transform: scaleX(1) }
+/* Primary */
+
+/* Secondary */
+
+/* Ternary */

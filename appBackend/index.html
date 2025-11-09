@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>CRUD Lite JS — Tarefas</title>
+  <link rel="icon" href="assets/favicon.svg" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- EmailJS (opcional): descomente para envio sem abrir cliente de e-mail -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script> -->
+</head>
+<body>
+  <header class="topbar">
+    <h1>Sistema Lite </h1>
+    <nav>
+      <button id="btnEmail" title="Enviar relatório por e-mail">Enviar e-mail</button>
+      <button id="btnExport" title="Exportar JSON">Exportar</button>
+      
+      <input id="fileImport" type="file" accept="application/json" hidden />
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2 id="formTitle">Nova tarefa</h2>
+      <form id="taskForm">
+        <input type="hidden" id="taskId" />
+        <div class="grid">
+          <label>
+            <span>Título *</span>
+            <input id="title" required maxlength="120" placeholder="Ex.: Implementar tela de login" />
+          </label>
+          <label>
+            <span>Prazo</span>
+            <input id="dueDate" type="date" />
+          </label>
+
+          <label class="full">
+            <span>Descrição</span>
+            <textarea id="description" rows="3" placeholder="Detalhes da tarefa..."></textarea>
+          </label>
+
+          <label>
+            <span>Status</span>
+            <select id="status">
+              <option value="todo">A fazer</option>
+              <option value="doing">Em andamento</option>
+              <option value="done">Concluída</option>
+            </select>
+          </label>
+
+          <!-- NOVO: Anexo de foto -->
+          <label class="full">
+            <span>Foto (opcional)</span>
+            <input id="photo" type="file" accept="image/*" />
+            
+            <small style="color:#9fb0d9; display:block; margin-top:.25rem;">
+              A imagem será salva localmente. Tamanho recomendado &lt; 300 KB.
+            </small>
+          </label>
+          <!-- FIM NOVO -->
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="btnSave">Salvar</button>
+          <button type="button" id="btnCancel" class="secondary">Cancelar</button>
+          <button type="button" id="btnClearAll" class="danger" title="Apaga todas as tarefas">Limpar tudo</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="listHeader">
+        <h2>Tarefas</h2>
+        <input id="search" placeholder="Pesquisar por título/descrição..." />
+      </div>
+      <div class="responsiveTable">
+        <table>
+          <thead>
+            <tr>
+              <th>Foto</th> <!-- NOVO -->
+              <th>Título</th>
+              <th>Prazo</th>
+              <th>Status</th>
+              <th>Atualizado</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="listBody">
+            <!-- itens renderizados via JS -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <small></small>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+  <script type="module" src="src/app.bundle.js"></script>
+</body>
+</html>

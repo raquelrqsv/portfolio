@@ -1,0 +1,371 @@
+@import url(./footer.css);
+
+/* VOUCHERS */
+.vouchers {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center
+}
+
+.vouchers .container {
+  padding: 80px 10px 0;
+  justify-content: center
+}
+
+.vouchers .container .content {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  width: min(600px, 100%);
+  padding: var(--size16-5);
+  border-radius: var(--size16-5);
+  background-color: var(--bg-card)
+}
+
+.vouchers .container .content .wrapper {
+  width: 100%;
+  display: flex;
+  overflow-y: auto;
+  align-items: center;
+  box-sizing: border-box;
+  flex-direction: column;
+  background-color: var(--bg-card)
+}
+
+/* .desktop .vouchers .container .content .wrapper { max-height: calc(100vh - (var(--height-banner))) } */
+.desktop .vouchers .container .content .wrapper { max-height: 80vh }
+.desktop .vouchers .container .content .wrapper.pad { padding-right: 10px }
+
+.vouchers .container .content .wrapper::-webkit-scrollbar { width: 4px }
+.vouchers .container .content .wrapper::-webkit-scrollbar-track { background: var(--bg-card) }
+.vouchers .container .content .wrapper::-webkit-scrollbar-thumb { background-color: var(--bg-default) }
+
+.vouchers .container .content .wrapper .slider {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--size24-5);
+  box-sizing: border-box;
+  flex-direction: column;
+}
+
+.vouchers .container .content .wrapper .slider .informative,
+.vouchers .container .content .wrapper .slider .voucher {
+  width: 100%;
+  padding: 10px;
+  box-sizing: border-box;
+  border-radius: var(--size16-5)
+}
+
+.vouchers .container .content .wrapper .slider .informative {
+  height: 165px;
+  display: flex;
+  align-items: center;
+  justify-content: center
+}
+
+.vouchers .container .content .wrapper .slider .informative h2 { font-size: var(--size30-6) }
+.vouchers .container .content .wrapper .slider .informative.disabled { display: none }
+
+.vouchers .container .content .wrapper .slider .voucher {
+  display: grid;
+  grid-gap: var(--size16-3);
+  background-color: var(--bg-default);
+  grid-template-columns: repeat(2, 1fr)
+}
+
+.vouchers .container .content .wrapper .slider .voucher .extra {
+  order: 0;
+  width: 100px;
+  display: flex;
+  grid-column: 1;
+  height: max-content;
+  gap: var(--size16-3);
+  flex-direction: column;
+  color: var(--text-primary)
+}
+
+.vouchers .container .content .wrapper .slider .voucher .extra .image {
+  width: 100%;
+  height: 100px;
+  border-radius: 50%;
+  background: center var(--bg-card);
+  background-size: cover
+}
+
+.vouchers .container .content .wrapper .slider .voucher .extra .transfer,
+.vouchers .container .content .wrapper .slider .voucher .info .buttons .confirm {
+  color: inherit;
+  font-weight: 500;
+  text-shadow: 0 0 2px var(--bg-card)
+}
+
+.vouchers .container .content .wrapper .slider .voucher .extra .transfer { width: 100% }
+
+.vouchers .container .content .wrapper .slider .voucher .extra .transfer.disabled {
+  pointer-events: none;
+  color: var(--disabled);
+  text-shadow: none !important;
+  background-color: var(--bg-paper) !important
+}
+
+.vouchers .container .content .wrapper .slider .voucher .info {
+  order: 2;
+  width: 100%;
+  display: flex;
+  max-width: 282px;
+  text-align: center;
+  grid-column: span 2;
+  align-items: center;
+  gap: var(--size16-5);
+  flex-direction: column;
+  justify-content: center
+}
+
+.vouchers .container .content .wrapper .slider .voucher .info .title {
+  gap: 4px;
+  width: 100%;
+  display: flex;
+  flex-direction: column
+}
+
+.vouchers .container .content .wrapper .slider .voucher .info .title .event-name,
+.vouchers .container .content .wrapper .slider .voucher .info .title .date,
+.vouchers .container .content .wrapper .slider .voucher .info .sender .user { width: 100% }
+
+.vouchers .container .content .wrapper .slider .voucher .info .title .date { font-size: 14px }
+
+.vouchers .container .content .wrapper .slider .voucher .info .status {
+  gap: 8px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: 14px;
+  align-items: center;
+  justify-content: center
+}
+
+.vouchers .container .content .wrapper .slider .voucher .info .status .condition {
+  display: flex;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: space-between;
+  background-color: var(--bg-default)
+}
+
+.vouchers .container .content .wrapper .slider .voucher .info .status .type { font-weight: 500 }
+
+.vouchers .container .content .wrapper .slider .voucher .info .boarding {
+  gap: 4px;
+  width: 100%;
+  display: flex;
+  flex-direction: column
+}
+
+.vouchers .container .content .wrapper .slider .voucher .info .boarding h4 { color: var(--bg-paper) }
+.vouchers .container .content .wrapper .slider .voucher .info .boarding p { font-size: 14px }
+
+.vouchers .container .content .wrapper .slider .voucher .info .order-token {
+  gap: 8px;
+  width: 100%;
+  display: flex;
+  text-align: left;
+  align-items: center;
+  justify-content: space-between
+}
+
+.vouchers .container .content .wrapper .slider .voucher .info .order-token .code {
+  width: 100%;
+  font-size: 12px;
+  font-weight: 200;
+  word-wrap: break-word;
+  max-width: calc(100% - (8px + ((var(--size16-3)) * 2)))
+}
+
+.vouchers .container .content .wrapper .slider .voucher .info .order-token .copy,
+.vouchers .container .content .wrapper .slider .voucher .info .buttons .cancel {
+  border: solid 1px;
+  background-color: transparent;
+  text-shadow: 0 0 2px var(--bg-card)
+}
+
+.vouchers .container .content .wrapper .slider .voucher .info .order-token .copy {
+  min-width: 36px;
+  padding: 4px 8px;
+  border-radius: 6px;
+  font-size: var(--size20-5)
+}
+
+.vouchers .container .content .wrapper .slider .voucher .info .sender {
+  gap: 8px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  flex-direction: column
+}
+
+.vouchers .container .content .wrapper .slider .voucher .info .buttons {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  color: var(--text-primary);
+  justify-content: space-around
+}
+
+.vouchers .container .content .wrapper .slider .voucher .qrcode {
+  order: 1;
+  width: 120px;
+  height: 120px;
+  display: flex;
+  grid-column: 2;
+  border-radius: 8px;
+  align-items: center;
+  box-sizing: border-box;
+  justify-self: flex-end;
+  justify-content: center;
+  background-color: var(--bg-paper)
+}
+
+
+
+/* CHANGE COLOR */
+/* Primary */
+.primary .vouchers .container .content .wrapper .slider .informative,
+.primary .vouchers .container .content .wrapper .slider .voucher .info .title .event-name,
+.primary .vouchers .container .content .wrapper .slider .voucher .info .sender .user,
+.primary .vouchers .container .content .wrapper .slider .voucher .info .status .condition.active { color: var(--primary) }
+
+.primary .vouchers .container .content .wrapper .slider .voucher .extra .transfer,
+.primary .vouchers .container .content .wrapper .slider .voucher .info .buttons .confirm { background-color: var(--primary) }
+
+.primary .vouchers .container .content .wrapper .slider .voucher .info .order-token .copy,
+.primary .vouchers .container .content .wrapper .slider .voucher .info .buttons .cancel {
+  color: var(--primary);
+  border-color: var(--primary)
+}
+
+/* secondary */
+.secondary .vouchers .container .content .wrapper .slider .informative,
+.secondary .vouchers .container .content .wrapper .slider .voucher .info .title .event-name,
+.secondary .vouchers .container .content .wrapper .slider .voucher .info .sender .user,
+.secondary .vouchers .container .content .wrapper .slider .voucher .info .status .condition.active { color: var(--secondary) }
+
+.secondary .vouchers .container .content .wrapper .slider .voucher .extra .transfer,
+.secondary .vouchers .container .content .wrapper .slider .voucher .info .buttons .confirm { background-color: var(--secondary) }
+
+.secondary .vouchers .container .content .wrapper .slider .voucher .info .order-token .copy,
+.secondary .vouchers .container .content .wrapper .slider .voucher .info .buttons .cancel {
+  color: var(--secondary);
+  border-color: var(--secondary)
+}
+
+/* ternary */
+.ternary .vouchers .container .content .wrapper .slider .informative,
+.ternary .vouchers .container .content .wrapper .slider .voucher .info .title .event-name,
+.ternary .vouchers .container .content .wrapper .slider .voucher .info .sender .user,
+.ternary .vouchers .container .content .wrapper .slider .voucher .info .status .condition.active { color: var(--ternary) }
+
+.ternary .vouchers .container .content .wrapper .slider .voucher .extra .transfer,
+.ternary .vouchers .container .content .wrapper .slider .voucher .info .buttons .confirm { background-color: var(--ternary) }
+
+.ternary .vouchers .container .content .wrapper .slider .voucher .info .order-token .copy,
+.ternary .vouchers .container .content .wrapper .slider .voucher .info .buttons .cancel {
+  color: var(--ternary);
+  border-color: var(--ternary)
+}
+
+
+
+/* CONTROLLER HOVER */
+.vouchers .container .content .wrapper .slider .voucher .info .order-token .copy:hover { color: var(--text-primary) }
+.vouchers .container .content .wrapper .slider .voucher .info .buttons .cancel:hover { color: var(--text-primary) }
+
+/* Primary */
+.desktop.primary .vouchers .container .content .wrapper .slider .voucher .info .order-token .copy:hover,
+.desktop.primary .vouchers .container .content .wrapper .slider .voucher .info .buttons .cancel:hover,
+.desktop.primary .vouchers .container .content .wrapper .slider .voucher .info .buttons .confirm:hover {
+  background-color: var(--primary);
+  box-shadow: var(--shadow0005-primary),
+              var(--shadow0010-primary),
+              var(--shadow0015-primary)
+}
+
+.desktop.primary .vouchers .container .content .wrapper .extra .transfer:hover {
+  box-shadow: var(--shadow0005-primary),
+              var(--shadow0010-primary),
+              var(--shadow0015-primary)
+}
+
+/* secoundary */
+.desktop.secondary .vouchers .container .content .wrapper .slider .voucher .info .order-token .copy:hover,
+.desktop.secondary .vouchers .container .content .wrapper .slider .voucher .info .buttons .cancel:hover,
+.desktop.secondary .vouchers .container .content .wrapper .slider .voucher .info .buttons .confirm:hover {
+  background-color: var(--secondary);
+  box-shadow: var(--shadow0005-secondary),
+              var(--shadow0010-secondary),
+              var(--shadow0015-secondary)
+}
+
+.desktop.secondary .vouchers .container .content .wrapper .extra .transfer:hover {
+  box-shadow: var(--shadow0005-secondary),
+              var(--shadow0010-secondary),
+              var(--shadow0015-secondary)
+}
+
+/* ternary */
+.desktop.ternary .vouchers .container .content .wrapper .slider .voucher .info .order-token .copy:hover,
+.desktop.ternary .vouchers .container .content .wrapper .slider .voucher .info .buttons .cancel:hover,
+.desktop.ternary .vouchers .container .content .wrapper .slider .voucher .info .buttons .confirm:hover {
+  background-color: var(--ternary);
+  box-shadow: var(--shadow0005-ternary),
+              var(--shadow0010-ternary),
+              var(--shadow0015-ternary)
+}
+
+.desktop.ternary .vouchers .container .content .wrapper .extra .transfer:hover {
+  box-shadow: var(--shadow0005-ternary),
+              var(--shadow0010-ternary),
+              var(--shadow0015-ternary)
+}
+
+
+
+/* RESPONSIVE */
+@media screen and (min-width: 540px) {
+  .vouchers .container .content .wrapper .slider .voucher { grid-template-columns: 100px 1fr 120px }
+
+  /* .vouchers .container .content .wrapper .slider .voucher .image {
+    
+  } */
+
+  .vouchers .container .content .wrapper .slider .voucher .info {
+    grid-column: 2;
+    justify-content: space-between
+  }
+  
+  .vouchers .container .content .wrapper .slider .voucher .info .order-token { justify-content: space-between }
+
+  .vouchers .container .content .wrapper .slider .voucher .qrcode {
+    order: 2;
+    width: 120px;
+    height: 120px;
+    display: flex;
+    grid-column: 3;
+    border-radius: 8px;
+    align-items: center;
+    box-sizing: border-box;
+    justify-self: flex-end;
+    justify-content: center;
+    background-color: var(--bg-paper)
+  }
+}
+
+@media screen and (min-width: 600px) {
+  .vouchers .container .content .wrapper .slider .voucher .info .status {
+    flex-wrap: nowrap;
+    justify-content: space-between
+  }
+}

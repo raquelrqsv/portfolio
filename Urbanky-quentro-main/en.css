@@ -1,0 +1,15 @@
+#lang2{
+    background-color: #FFFFFF12 !important;
+}
+
+/*foto ingrês*/
+.customcrass {
+    background-image: url(./src/img/September.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 12px 12px 0px 0px;
+    width: 100%;
+    min-height: 240px;
+    border-bottom: 3px solid;
+    border-image: linear-gradient(to right, #0ff 70%, #e2e2e7 60%) 1;
+}

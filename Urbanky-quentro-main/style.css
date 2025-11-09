@@ -1,0 +1,1558 @@
+
+/* Estilos para a navbar */
+.navbar {
+    /*background: linear-gradient(to bottom, rgb(21, 21, 22), #2A3536);  */
+    display: flex;
+    justify-content: space-evenly; /* Para posicionar os itens na navbar */
+    align-items: center; 
+    width: 100%;
+    background: #121A1C 100%;
+    padding: 20px 0px;
+}
+
+
+
+body{
+    margin: initial;
+}
+
+
+.navbar .widget-wrap {
+  
+    width: 100%;
+}
+
+.navbar .logo {
+    width: 100%;
+    margin-right: auto;
+}
+
+.navbar .menu {
+    list-style: none;
+    display: flex;
+}
+
+.navbar .menu li {
+    margin-right: 20px; /* Adicionei um espaço entre os itens do menu */
+}
+
+.navbar .menu li:last-child {
+    margin-right: 0; /* Remove a margem do último item do menu */
+}
+
+.navbar .menu li a {
+    text-decoration: none;
+    color: #fdfbfb; /* Cor do texto */
+}
+
+/* Definições de variáveis */
+:root {
+    --e-nav-menu-horizontal-menu-item-margin: calc(3px / 2);
+    --e-nav-menu-divider-color: var(--e-global-color-text);
+    --widgets-spacing: 20px 20px;
+    --swiper-theme-color: #000;
+    --swiper-navigation-size: 44px;
+    --swiper-pagination-bullet-size: 6px;
+    --swiper-pagination-bullet-horizontal-gap: 6px;
+}
+
+
+/* Estilos para os botões */
+.botao {
+    display: flex;
+
+}
+
+.botao button {
+    margin-bottom: 3px;
+}
+
+.bot2{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: #f5ececf3;
+    border-style: solid;
+    border-width: 1px 1px 1px 1px;
+    border-color: #FFFFFF1C;
+    border-radius: 12px 12px 12px 12px;
+    padding: 18px 40px 19px 40px;
+        width: 100%;
+        margin: 0px 0px 0px 20px;
+}
+
+.bot1{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: #FFFFFF12;
+    border-style: solid;
+    border-width: 1px 1px 1px 1px;
+    border-color: #FFFFFF1C;
+    border-radius: 12px 12px 12px 12px;
+    padding: 18px 40px 19px 40px;
+        color: white;
+    width: 100%;
+
+
+}
+
+.principal{
+    
+}
+
+body {
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5
+}
+
+@media screen and (max-width: 850px) {
+
+.idiomas{
+
+}
+}
+
+
+@media screen and (max-width: 850px) {
+
+.content{
+    flex-direction: column;
+}
+.navbar{
+    display: flex;
+    flex-direction: column;
+}
+.container-fluid1{
+    display: none;
+}
+#ajuda{
+display: none;
+}
+
+#descarga{
+    display: none;
+}
+
+#testo{
+    display: flex !important;
+}
+
+#teste{
+    display: flex !important;
+}
+
+#es{
+    display: none;
+    }
+    
+    #pt{
+        display: none;
+    }
+    
+    #en{
+        display: none;
+    }
+    
+    #esp{
+        display: flex !important;
+    }
+    
+    #pts{
+        display: flex !important;
+    }
+    #eng{
+        display: flex !important;
+    }
+
+}
+
+#teste{
+    display: none;
+
+   
+}
+
+#testo{
+       display: none; 
+}
+
+
+#esp{
+    display: none;
+   
+}
+
+#pts{
+       display: none; 
+}
+
+#eng{
+    display: none; 
+}
+
+/* fazer botões substitutos para os escondidos pelo media query, inicia os botões com display: none e dentro do media query, coloca display initial */
+.tic{
+
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: #f5ececf3;
+    border-style: solid;
+    border-width: 1px 1px 1px 1px;
+    border-color: #FFFFFF1C;
+    border-radius: 12px 12px 12px 12px;
+    padding: 16px 16px 16px 16px;
+    margin-left: 5px;
+
+}
+
+.biri{
+    
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 14px;
+    font-weight: 500;
+    background-color: #FFFFFF12;
+    border-style: solid;
+    border-width: 1px 1px 1px 1px;
+    border-color: #FFFFFF1C;
+    border-radius: 12px 12px 12px 12px;
+    padding: 16px 16px 16px 16px;
+    color: white;
+}
+
+/* Estilos para a classe banner1 */
+.banner1 {
+    padding: 100px;
+    color: #fff;
+    text-align: center;
+   /* background: linear-gradient(to top,  #0ff -450%, #121A1C 100% ); /* Gradiente de duas cores */
+    background-position: center center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    width: 100%;
+    padding: 0% 0% 0% 0%;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+
+
+.elementor-section .elementor-background-overlay {
+    background-color: transparent;
+    background-image: linear-gradient(180deg, var(--e-global-color-46ccc75) 0%, #121A1C85 100%);
+    opacity: 1;
+    transition: background .3s, border-radius .3s, opacity .3s;
+}
+
+.elementor-section .elementor-background-overlay,
+.elementor-section .elementor-background-slideshow {
+    height: 100%;
+    width: 100%;
+    top: 0;
+    left: 0;
+    position: absolute;
+}
+
+
+.background{
+    background: #121A1C 100%;
+
+}
+.elementor-element {
+    --widgets-spacing: 20px 20px;
+}
+
+.elementor-element,
+.elementor-lightbox {
+    --swiper-theme-color: #000;
+    --swiper-navigation-size: 44px;
+    --swiper-pagination-bullet-size: 6px;
+    --swiper-pagination-bullet-horizontal-gap: 6px;
+}
+
+.elementor-element {
+    --flex-direction: initial;
+    --flex-wrap: initial;
+    --justify-content: initial;
+    --align-items: initial;
+    --align-content: initial;
+    --gap: initial;
+    --flex-basis: initial;
+    --flex-grow: initial;
+    --flex-shrink: initial;
+    --order: initial;
+    --align-self: initial;
+}
+
+
+.container-fluid {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    vertical-align: middle;
+    z-index: 10;
+  
+}
+@media (max-width: 1024px) {
+    .container-fluid {
+        padding: 60px 20px 20px 20px;
+    }
+}
+
+.container-fluid1 {
+    display: flex;
+    vertical-align: middle;
+    width: 100%;
+    justify-content: center;
+
+  
+}
+
+.smart {
+    font-size: 12vw;
+    color: rgb(255, 255, 255);
+    margin-top: 0%;
+    margin-bottom: 10%;
+}
+
+.smart::after {
+    content: '.'; /* Adiciona um ponto final após o texto */
+    color: #0FF; /* Cor azul */
+}
+
+
+/* Estilos para os quadradinhos de idioma */
+
+
+
+.es{
+    color: #FFFFFF78;
+    fill: #FFFFFF78;
+   
+
+}
+
+.pt{
+    color: #FFFFFF78;
+    fill: #FFFFFF78;
+    
+}
+
+.en{
+    color: #FFFFFF78;
+    fill: #FFFFFF78;
+    
+ 
+/* Estilos para a classe menu */
+}
+.menu li:first-child {
+    margin-left: 0px; /* Remove margem esquerda do primeiro botão */
+}
+
+.menu li:last-child {
+    margin-right: 0; /* Remove margem direita do último botão */
+}
+/* Estilos para os quadradinhos de idioma */
+.menu {
+    
+    justify-content: center; /* Centraliza os itens horizontalmente */
+    list-style: none; /* Remove estilos padrão da lista */
+    margin: 0; /* Remove margem padrão */
+    padding: 0; /* Remove preenchimento padrão */
+   
+}
+
+
+.menu li a {
+    padding: 5px 10px; /* Espaçamento interno dos botões */
+    border-radius: 10px; /* Borda arredondada */
+    background-color: transparent; /* Cor de fundo transparente */
+    text-decoration: none;
+    color: #fff;
+    transition: background-color 0.3s ease; /* Transição suave */
+}
+
+.menu li a:hover {
+
+    background-color: rgba(255, 255, 255, 0.5); /* Cor de fundo ao passar o mouse */
+    color: #000;
+}
+
+/* Estilos adicionais */
+.navbar {
+    unicode-bidi: isolate;
+}
+
+.cel{
+    width: 100%;
+    height: 75vh;
+    object-fit: contain;
+    transition-duration: 1.6s;
+}
+
+
+
+/*estilo para o negocio que gira das palavras*/
+
+.elementor-headline-dynamic-text {
+    display: none;
+}
+
+.elementor-headline-dynamic-text.active {
+    display: inline-block;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+@media (max-width: 850px) {
+    .elementor-headline-animation-type-slide-down .elementor-headline-dynamic-text {
+     
+        font-size: 2rem !important;
+
+    }
+}
+.elementor-headline-animation-type-slide-down .elementor-headline-dynamic-text {
+    animation: slideDown 0.5s ease-in-out forwards;
+    overflow: hidden;
+    font-size: 4rem;
+    vertical-align: top;
+}
+
+.elementor-headline-animation-type-slide-down .elementor-headline-text-wrapper {
+    display: inline-block;
+    padding: .2em 0;
+    transition: width .5s;
+    width: 108.25px; /* Adjusted width based on your provided CSS */
+}
+
+
+/* Position the widget on the left side of the screen */
+.elementor-headline.elementor-headline-animation-type-slide-down {
+    left: 15px;
+    top: 50%;
+        text-align: start;
+    margin-left: 1%;
+    padding: initial;
+    font-size: 2rem;
+    line-height: 1;
+    margin-bottom: -13.5%;
+}
+
+/* Make the widget slightly larger */
+.elementor-headline.elementor-headline-animation-type-slide-down .elementor-headline-dynamic-wrapper {
+    font-size: 40px; /* Adjust as needed */
+}
+
+/* Change the color to #0FF */
+.elementor-headline-dynamic-text {
+    color: #0FF !important;
+}
+
+.celular{
+    transform: translateY(var(--translateY));
+    --translateY: 6.6px;
+
+}
+
+/* blocos quadrados de celular*/
+.main {
+    background: linear-gradient(290deg, #181e1f 40%, #2a3536 96%);
+    border-radius: 15px;
+    width: 80%;
+        margin: 0 auto;
+    overflow: hidden;
+    position: relative;
+
+}
+.mainto {
+    background: linear-gradient(to right, #11181a, #2A3536);
+    border-radius: 15px;
+    width: 100%;
+    margin: 0 auto;
+    margin-bottom: 10vh;
+    margin-top: 5%;
+
+}
+
+.cont {
+    display: flex;
+   
+    
+}
+
+.col {
+    flex: 1;
+    padding: 20px;
+}
+
+.wid {
+    color: #fff;
+}
+
+.wid img {
+    display: block;
+}
+
+.wid h1 {
+    color: #0FF;
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.letrinhas {
+    align-content: center;
+    align-items: center;
+    width: 100%;
+    padding: 0 100px 0 20px;
+}
+
+/* experimento cientifico*/
+
+.elementor-row {
+    flex-wrap: wrap;
+    width: 100%;
+    display: flex;
+    height: 50vh;
+}
+.elementor *, .elementor :after, .elementor :before {
+    box-sizing: border-box;
+}
+*, :after, :before {
+    box-sizing: border-box;
+}
+
+div {
+    display: block;
+    unicode-bidi: isolate;
+}
+.elementor-element {
+    --widgets-spacing: 20px 20px;
+}
+
+/* Estilos responsivos para os quadradinhos de idioma 
+@media only screen and (max-width: 768px) {
+    .menu li a {
+        padding: 8px 16px; 
+    }
+}
+
+@media only screen and (max-width: 576px) {
+    .menu li a {
+        padding: 6px 12px;
+    }
+}
+
+
+@media only screen and (max-width: 480px) {
+    .menu li:nth-child(1) a::before {
+        content: "ES";
+    }
+    .menu li:nth-child(2) a::before {
+        content: "PT";
+    }
+    .menu li:nth-child(3) a::before {
+        content: "EN";
+    }
+}
+
+*/
+/* ingressinhos que mexe*/
+
+.ticketos {
+    display: flex;
+    transition: background 0.3s, border 0.3s, border-radius 0.3s, box-shadow 0.3s;
+    margin-top: 0px;
+    margin-bottom: 0px;
+    padding: 200px 20px 220px 20px;
+    justify-content: center;
+}
+
+.rotatingTickets {
+    
+    width: initial;
+}
+
+.rotatingTicket {
+    width: initial;
+}
+
+.customclass {
+    background-image: url(./src/img/slash.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 12px 12px 0px 0px;
+    width: 100%;
+    border-bottom: 3px solid;
+    border-image: linear-gradient(to right, #0ff 70%, #e2e2e7 60%) 1;
+}
+
+#ticket2{
+    background-image: url(./src/img/pLACEBO.png) !important;
+
+    
+}
+
+
+
+.customclasse {
+    background-repeat: no-repeat;
+    background-size: cover;
+    border-radius: 12px 12px 0px 0px;
+    width: 100%;
+    min-height: 240px;
+    border-bottom: 3px solid;
+    border-image: linear-gradient(to right, #0ff 70%, #e2e2e7 60%) 1;
+}
+
+.qrDiv {
+    background-color: white;
+    border-radius: 0px 0px 12px 12px;
+    width: 100%;
+    display: flex;
+    align-items: center; /* Alinhar a imagem verticalmente */
+}
+
+.infoDiv {
+    background-color: white;
+    border-radius: 12px 12px 0px 0px;
+    width: 100%;
+    display: flex;
+    padding: 15px 0px 0px 0px
+}
+
+.transferir {
+    display: flex;
+    background: #2d383b;
+    justify-content: center;
+    border-radius: 0px 0px 12px 12px;
+    padding: 30px 20px 30px 20px;
+    width: 100%;
+}
+
+.lee, .loo {
+    width: 100%; /* Ocupar toda a largura disponível */
+}
+
+
+.inf{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    fill: #1A7B93;
+    color: #1A7B93;
+    background-color: #07B9E41C;
+    border-radius: 6px 6px 6px 6px;
+    padding: 14px 0px 14px 0px;
+    border: none;
+    width: 100%;  
+}
+
+.infoDiv {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.lee {
+    order: 1; /* Define a ordem deste elemento para 1 */
+}
+
+.loo {
+    order: 2; /* Define a ordem deste elemento para 2 */
+}
+
+/* começa daqui nengue */
+
+.chat-container {
+    background-color: transparent;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+   
+    background-size: cover;
+    position: relative;
+}
+
+.overlay-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.message-container {
+    z-index: 1; /* Para garantir que a mensagem fique na frente do overlay */
+}
+
+.conversation-row {
+    display: flex;
+    justify-content: center;
+}
+
+.chat-column {
+    width: 100%;
+    max-width: 600px; /* Largura máxima para o chat */
+}
+
+.chat-wrapper {
+    
+    border-radius: 10px; /* Borda arredondada */
+    overflow: hidden; /* Ocultar partes do chat que ultrapassam o contêiner */
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1); /* Sombra */
+}
+
+.chat-frame {
+    width: 100%;
+    
+}
+
+
+.baixe-section {
+    width: 100%;
+    padding: 150px 20px; /* Ajuste do padding conforme o estilo fornecido */
+    height: 80px; /* Altura baixa */
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Colocar os botões à direita */
+    background-color:#121A1C; /* Cor de fundo com transparência */
+    border-radius: 12px; /* Borda arredondada */
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 18px; /* Tamanho da fonte */
+    font-weight: 500; /* Peso da fonte */
+    color: white; /* Cor do texto */
+}
+
+.baixe-heading {
+    margin-right: auto; /* Empurrar para a esquerda */
+    font-size: 1.7rem;
+}
+
+/*butao de baixar app*/
+
+
+
+
+.app-button, .play-button {
+    display: inline-block;
+    height: 68px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 19px;
+    font-weight: 500;
+    background-color: #FFFFFF12;
+    border: 1px solid #FFFFFF0D;
+    border-radius: 12px;
+    padding: 21px 50px 0px 0px;
+    color: white;
+    margin-left: 18px;
+    text-align: center;
+    text-decoration: none;
+    transition: all .3s;
+    line-height: 1;
+    box-shadow: none;
+   
+}
+
+
+.buston{
+    display: flex;
+}
+/* termina aqui nengue */
+
+/* Estilos para a seção  com foto*/
+.elementor-section.element-597271d {
+    --e-transform-transition-duration: 100ms;
+    position: relative;
+}
+
+/* Estilo para a imagem de fundo */
+.elementor-section.element-597271d:before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-position: center center;
+    background-size: cover;
+    z-index: -1;
+}
+
+/* Estilo para o overlay */
+.elementor-section.element-597271d > .elementor-background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(300deg, #035D4C 0%, #033E4D 100%);
+    opacity: 0.89;
+    transition: background 0.3s, border-radius 0.3s, opacity 0.3s;
+}
+
+/* Estilo para a camada de movimento */
+.elementor-section.element-597271d > .elementor-motion-effects-container > .elementor-motion-effects-layer {
+    width: 100% !important;
+    height: 100% !important;
+    --scale: 1.49576;
+    transform: scale(var(--scale)) !important;
+
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+/* Estilos de transição */
+.elementor-motion-effects-element, .elementor-motion-effects-layer {
+    transition-property: transform, opacity;
+    transition-timing-function: cubic-bezier(0,.33,.07,1.03);
+    transition-duration: 1s;
+}
+
+/* Reset de box-sizing */
+.elementor *, .elementor :after, .elementor :before {
+    box-sizing: border-box;
+}
+
+*, :after, :before {
+    box-sizing: border-box;
+}
+
+/* Estilos de responsividade */
+@media (max-width: 767px) {
+    .elementor-section.elementor-section-boxed > .elementor-container {
+        max-width: 767px;
+    }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+    .elementor-section.elementor-section-boxed > .elementor-container {
+    }
+}
+
+@media (min-width: 1025px) and (max-width: 1199px) {
+    .elementor-section.elementor-section-boxed > .elementor-container {
+    }
+}
+
+@media (min-width: 1200px) {
+    .elementor-section.elementor-section-boxed > .elementor-container {
+    }
+}
+
+@media (max-width: 1024px) {
+    .elementor-section .elementor-container {
+        flex-wrap: wrap;
+    }
+}
+
+.elementor-section .elementor-container {
+    display: flex;
+    margin-right: auto;
+    margin-left: auto;
+    position: relative;
+}
+
+
+/* Footer Styles */
+.footer-content {
+    display: grid;
+    grid-template-columns: auto 1fr auto; /* Logo - Política - Redes Sociais */
+    gap: 40px;
+    align-items: center;
+}
+
+.elementor-widget-social-icons .elementor-grid {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    
+    font-size: 0; /* Remove white space */
+}
+
+.elementor-widget-social-icons a {
+    font-size: 20px;
+}
+
+.elementor-11 .elementor-element.elementor-element-a974f05 .elementor-widget-container {
+    text-align: right;
+    padding-right: 20px;
+}
+
+/* Responsiveness */
+@media (max-width: 767px) {
+    .footer-content {
+        grid-template-columns: 1fr; /* Coluna única para dispositivos menores */
+        text-align: center;
+    }
+
+    .elementor-11 .elementor-element.elementor-element-a974f05 .elementor-widget-container {
+        text-align: center;
+        padding-right: 0;
+    }
+
+    .elementor-11 .elementor-element.elementor-element-a974f05 .elementor-social-icons-wrapper {
+        justify-content: center;
+    }
+}
+
+/* Reset */
+.fa-instagram:before {
+    color: gray;
+
+}
+
+.fa-twitter:before {
+    color: gray;
+}
+
+.fa-facebook:before {
+    color: gray;
+}
+
+.elementor-icon i:before,
+.elementor-icon svg:before {
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.elementor-11 .elementor-element.elementor-element-a974f05 .elementor-social-icon i {
+    color: #FFFFFF5C;
+}
+
+.fab {
+    font-family: "Font Awesome 5 Brands";
+    font-weight: 400;
+}
+
+.fa,
+.fab,
+.fad,
+.fal,
+.far,
+.fas {
+    -moz-osx-font-smoothing: grayscale;
+    -webkit-font-smoothing: antialiased;
+    display: inline-block;
+    font-style: normal;
+    font-variant: normal;
+    line-height: 1;
+}
+.elementor-11 .elementor-element.elementor-element-597271d > .elementor-container > .elementor-row > .elementor-column > .elementor-column-wrap > .elementor-widget-wrap {
+    align-content: center;
+    align-items: center;
+}
+.elementor-11 .elementor-element.elementor-element-a82bdf9.elementor-column > .elementor-column-wrap > .elementor-widget-wrap {
+    justify-content: center;
+}
+.elementor-11 .elementor-element.elementor-element-a82bdf9 > .elementor-element-populated > .elementor-widget-wrap {
+    padding: 0px 0px 0px 0px;
+}
+
+.elementor-column-gap-default>.elementor-row>.elementor-column>.elementor-element-populated>.elementor-widget-wrap {
+    padding: 10px;
+}
+.elementor:not(.elementor-bc-flex-widget) .elementor-widget-wrap {
+    display: flex;
+}
+.elementor-widget-wrap {
+  
+    width: 100%;
+
+    font-size: 30px;
+}
+
+i {
+    font-style: italic;
+}
+
+.elementor-11 .elementor-element.elementor-element-a974f05 .elementor-social-icon {
+    --icon-padding: 0.5em;
+}
+
+.elementor-icon.elementor-social-icon {
+    font-size: var(--icon-size, 25px);
+    line-height: var(--icon-size, 25px);
+    width: calc(var(--icon-size, 25px) + (2 * var(--icon-padding, .5em)));
+    height: calc(var(--icon-size, 25px) + (2 * var(--icon-padding, .5em)));
+}
+
+.elementor-social-icon {
+    --e-social-icon-icon-color: #fff;
+    display: inline-flex;
+    text-decoration: none;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    cursor: pointer;
+    display: flex;
+}
+
+.elementor-element {
+   
+    display: flex;
+   
+    align-items: center;
+    padding: 11px 10px 3px 82px;
+}
+
+.footer {
+    width: 100%; /* Largura total */
+    height: 100px; /* Altura desejada */
+    background-color: #333; /* Cor de fundo para visualização */
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px; /* Espaçamento interno */
+    box-sizing: border-box; /* Garante que o padding não aumente a altura */
+}
+
+.footer-logo {
+    width: 50px; /* Largura da logo */
+    height: auto; /* Altura automática para manter a proporção */
+}
+
+.footer-links {
+    flex-grow: 1; /* Expandir para ocupar o espaço restante */
+    text-align: center; /* Alinhar texto ao centro */
+}
+
+.footer-links a {
+    margin: 0 20px; /* Espaçamento entre os links */
+    color: #fff; /* Cor dos links */
+    text-decoration: none; /* Remover sublinhado */
+}
+
+.footer-social-icons {
+    display: flex; /* Exibir os ícones como uma linha */
+    gap: 10px; /* Espaçamento entre os ícones */
+}
+
+.footer-social-icons a {
+    color: #fff; /* Cor dos ícones */
+    font-size: 20px; /* Tamanho dos ícones */
+}
+
+.footer-social-icons a:hover {
+    color: #0FF; /* Cor ao passar o mouse */
+}
+
+
+/* CSS para o link Políticas de privacidade */
+.privaci {
+    text-decoration: none;
+    color: #FFFFFF5C;
+    transition: color 0.3s; /* Transição suave de cor ao passar o mouse */
+}
+
+.privaci:hover {
+    color: #0FF; /* Mudança de cor ao passar o mouse */
+}
+
+
+.elementor-image{
+    margin-right: 90px;
+    margin-left: -350px;
+}
+.elementor-social-icons-wrapper {
+    margin-left: 150px;
+}
+.texto {
+    margin-top: 1em; /* Espaço de uma linha */
+}
+
+
+.buttonUrbanky{
+    width: 100%;
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+
+@media (max-width: 1024px) {
+    .buttonUrbanky {
+        max-width: 1024px;
+        flex-direction: column;
+
+    }
+}
+
+@media (max-width: 767px) {
+    .buttonUrbanky {
+        max-width: 767px;
+    }
+    .buston{
+        display: flex;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 1024px) {
+    .cel {
+        height: 64vh;
+    }
+
+}
+
+@media (max-width: 767px) {
+    .cel {
+        width: 100%;
+        height: 388px;
+    }
+}
+
+#smatTickets{
+    margin-bottom: -40%;  margin-top: 20%;
+}
+
+@media (max-width: 1024px) {
+    #smatTickets {
+        margin-bottom: initial;
+    }
+    .smart{
+        margin-bottom: 35%;
+    }
+   .banner1{
+    padding: 23% 0% 0% 0%;
+   }
+}
+
+@media (max-width: 767px) {
+    #smatTickets {
+        margin-bottom: initial;
+    }
+
+    .smart{
+        margin-bottom: 35%;
+    }
+    .banner1{
+        padding: 23% 0% 0% 0%;
+    }
+}
+
+#animate {
+    transform: translateY(calc(80.16982%));
+    transition: transform 1.3s ease;
+}
+.padding{
+    background-color: #121A1C;
+    padding: 0%;
+position: relative;
+z-index: 999;
+}
+
+.buttonsContainer{
+    display: flex;
+    width: 100%;
+    justify-content: flex-end;
+}
+
+
+.content{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.imgContainer{
+    width: 100%;
+    padding: 60px 0px 0px 0px;
+    text-align: center;
+overflow: hidden;
+}
+
+.imgPhoneMain{
+    width: 70%;
+}
+.acima{
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 12px;
+    color: #30f9d2;
+    font-weight: 700;
+    font-size: 1rem;
+    text-transform: uppercase;
+    animation-duration: .75s;
+    animation-name: fadeInRight;
+
+
+}
+
+.meio{
+    color: #fff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 32px;
+    font-weight: 600;
+}
+
+.abaixo{
+    color: #fff;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-weight: 500;
+    line-height: 28px;
+    font-size: 1.3rem;
+}
+
+
+@keyframes fadeInRight {
+    0% {
+        opacity: 0;
+        transform: translate3d(100%, 0, 0);
+    }
+    100% {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+
+
+
+#smartTickets {
+    /* Propriedades de transição */
+    transition-property: transform, opacity, background, border, border-radius, box-shadow;
+    transition-timing-function: cubic-bezier(0, .33, .07, 1.03);
+    transition-duration: var(--e-transform-transition-duration, 1s); /* Use 1s por padrão */
+    
+    /* Propriedades de transformação */
+    transform-origin: var(--e-transform-origin-y, 0) var(--e-transform-origin-x, 0); /* Valores padrão definidos como 0 */
+    transform: translateY(50%); /* Corrigido para a sintaxe correta */
+  
+    /* Outros estilos */
+    /* Adicione os estilos que desejar */
+  
+    /* Aplica a animação de fadeIn */
+    animation-name: fadeInAnimation;
+    animation-duration: 2s; /* Duração da animação de fadeIn */
+  }
+
+  @keyframes fadeInAnimation {
+    from {
+      opacity: 0; /* Inicia completamente transparente */
+    }
+    to {
+      opacity: 1; /* Termina completamente opaco */
+    }
+  }
+
+  #imgPhone{
+    transform: translateY(calc(80.16982%));
+    transition: transform 1.3s ease;
+}
+
+  #imgPhone1{
+    transform: translateY(calc(80.16982%));
+    transition: transform 1.3s ease;
+
+  }
+
+  #imgPhone2{
+    transform: translateY(calc(80.16982%));
+    transition: transform 1.3s ease;
+  }
+
+  #animateBottom{
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url(./src/img/final.jpg);
+    background-position: center center;
+    background-size: 50% 50%;
+    transition-property: transform, opacity;
+    transition-timing-function: cubic-bezier(0,.33,.07,1.03);
+    transition-duration: 1s;
+    --e-transform-transition-duration: 100ms;
+    
+}
+
+#overflowHidden{
+    overflow: hidden;
+}
+
+#footer{
+    display: flex;
+    align-items: center;
+    text-align: center;
+    padding: initial;
+}
+
+#div1{
+width: 100%;
+padding: initial;
+display: flex;
+align-items: center;
+justify-content: center;
+}
+
+#div2{
+    width: 100%;
+    padding: initial;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#div3{
+    padding: initial;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+#divFooterPrincipal{
+    display: flex;
+    width: 100%;
+    align-items: center;
+}
+
+#dudas{
+    font-size: 2rem;
+}
+
+.customclass{
+    min-height: 240px;
+}
+
+
+.lee p{
+    color: #2A353699;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 9px;
+    font-weight: 600;
+    margin-bottom: -4%;
+    text-transform: uppercase;
+}
+.loo{
+    color: #2A353699;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+.loo p {
+    margin-bottom: -4%;
+}
+.loo h2{
+    color: #2A3536;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 0.1rem;
+}
+
+.lee h2{
+    color: #2A3536;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 0.1rem;
+}
+
+#infodiv1{
+    margin: 10px;
+}
+
+.mainDiv{
+    width: 100%;
+    padding: 18px 18px 18px 18px
+}
+
+.gridDiv {
+    background-color: white;
+    border-radius: 12px 12px 0px 0px;
+    width: 100%;
+    display: grid;
+    padding: 15px 20px 0px 15px;
+    grid-template-columns: repeat(3, 1fr);
+    justify-content: center;
+    text-align: center;  
+}
+
+.transfero {
+    background-color: transparent;
+    border: none;
+    display: flex;
+    color: white;
+    font-size: 18px;
+}
+
+.flexTransfer {
+    display: flex;
+}
+.transferDiv2 {
+    margin-left: 10px;
+}
+
+@media screen and (max-width: 850px){
+    .rotatingTickets {
+    transition: transform 0.3s; /* Adiciona uma transição suave */
+    margin-right: 2%;
+        width: 35vh !important;
+}
+.ticketos {
+overflow: hidden;
+}
+
+}
+
+.rotatingTickets {
+    transition: transform 0.3s; /* Adiciona uma transição suave */
+    margin-right: 2%;
+        width: 60vh;
+}
+  
+.rotatingTickets:hover {
+    transform: rotateX(20deg); /* Inclina o elemento para a frente */
+  }
+  
+  .rotatingTickets1:hover {
+    transform: rotateX(20deg); /* Inclina o elemento para a frente */
+  }
+.bola{
+
+}
+#rotatingTickets1{
+    border-radius: 20px;
+    box-shadow: -48px -21px 57px 3px rgba(0, 0, 0, 0.42);
+}
+
+@media (max-width: 850px) {
+    #rotatingTickets1{
+        display: none;
+    }
+    .lee h2{
+        font-size: 15px;
+    }
+}
+
+@media (max-width: 420px) {
+    #rotatingTickets1{
+        display: none;
+    }
+    .lee h2{
+        font-size: 13px;
+    }
+}
+.paddingDiv{
+    padding: 60px;
+    position: relative;
+    background: transparent;
+}
+
+.container{
+    justify-content: center;
+    width: initial !important;
+}
+
+footer .container{
+    width: 100% !important;
+}
+
+
+.button-part {
+    width: 30%;
+    padding: 20px;
+    text-align: center;
+    background-color: #007bff;
+    color: white;
+    cursor: pointer;
+  }
+  
+  .button-part:hover {
+    background-color: #0056b3;
+  }
+
+  .round-button {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background-color: #CF0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: black !important;
+    border: none;
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    cursor: pointer;
+  }
+  
+ .round-button-option1{
+ background-color: #fc0065;
+ border-radius: 50%;
+ color: black;
+}
+  .round-button-option2{
+    background-color: #0FF;
+border-radius: 50%;
+color: black;
+
+  }
+  .options-menu {
+    position: fixed;
+    bottom: 90px;
+    right: 20px;
+    background-color: #f9f9f9;
+    padding: 10px;
+    border-radius: 5px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .hidden {
+    display: none;
+  }
+  
+  .options-menu {
+    position: fixed;
+    bottom: 70px;
+    right: 20px;
+    background-color: transparent;   
+    border: initial;
+    border-radius: 5px;
+    padding: 10px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    z-index: 999;
+  }
+  
+  .options-menu ul {
+    list-style-type: none;
+    padding: 0;
+    margin: 0;
+  }
+  
+  .options-menu ul li {
+    margin-bottom: 10px;
+  }
+  
+  .options-menu ul li a {
+    color: #333;
+    text-decoration: none;
+    display: block;
+    padding: 5px 10px;
+    transition: background-color 0.3s ease;
+  }
+  
+  .options-menu ul li a:hover {
+    background-color: #f0f0f0;
+  }
+  
+  .hidden {
+    display: none;
+  }
+  #floatingButton{
+    z-index: 999999999999999999999;
+  }

@@ -1,0 +1,50 @@
+
+/* Estilos para o navbar */
+.navbar {
+     background: linear-gradient(to top,  #0ff -450%, #121A1C 90% ); /* Gradiente de duas cores */
+     height: 23vh; /* Altura do navbar */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+   
+ 
+  
+   
+}
+
+.logo img {
+    display: flex;
+    align-items: center;
+    width: 16vw;
+    text-align: center;
+    justify-content: center;
+
+}
+
+
+/*body*/
+body{
+    background-color: #121A1C;
+    color: white;
+    padding: 0 ;
+    margin: 0 ;
+}
+
+.banner{
+    color: #0ff;
+  
+}
+
+.container{
+    text-align: center; /* Centraliza o texto horizontalmente */
+    text-align-last: left; /* Alinha o último parágrafo à esquerda */
+    margin: 0 auto;
+    max-width: 50%;
+    font-size: 20px;
+    text-align: justify; /* Justifica o texto */
+    
+}
+
+.container p{
+font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}

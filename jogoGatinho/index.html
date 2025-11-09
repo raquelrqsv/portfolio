@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  
+  <title>Jogo da Memória — Gatinhos </title>
+  <style>
+    :root{
+      --bg:#0b1020; --surface:#121a35; --card:#1a2347; --accent:#6aa6ff; --text:#e6ecff; --muted:#9fb0d9;
+      --ok:#50d890; --warn:#ffb454; --radius:14px;
+      /* tamanho mínimo da carta (ajustado por media queries) */
+      --card-min: 100px;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,"Helvetica Neue",Arial,sans-serif;}
+
+    header{display:flex;justify-content:space-between;align-items:center;gap:.75rem;flex-wrap:wrap;padding:1rem 1.25rem;background:linear-gradient(180deg, #0f1630, #0b1020);position:sticky;top:0;z-index:10;border-bottom:1px solid rgba(255,255,255,.06)}
+    header h1{margin:0;font-size:1.15rem;letter-spacing:.2px;color:var(--accent)}
+
+    .controls{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap}
+    .pill{background:var(--surface);padding:.35rem .7rem;border-radius:999px;border:1px solid rgba(255,255,255,.08);font-variant-numeric:tabular-nums}
+
+    button{font:inherit;color:inherit}
+    .btn{background:var(--accent);color:#081022;border:none;padding:.55rem .9rem;border-radius:10px;font-weight:600;cursor:pointer;box-shadow:0 6px 18px rgba(106,166,255,.25)}
+    .btn:hover{filter:brightness(1.05)}
+    .btn:active{transform:translateY(1px)}
+
+    main{max-width:1100px;margin:1.1rem auto;padding:0 1rem 2rem}
+
+    .board{display:grid;gap:.75rem;grid-template-columns:repeat(auto-fit,minmax(var(--card-min, 92px),1fr));}
+
+    .card{position:relative;aspect-ratio:3/4;border-radius:var(--radius);border:1px solid rgba(255,255,255,.09);background:var(--card);cursor:pointer;transform-style:preserve-3d;transition:transform .28s ease, box-shadow .28s ease;box-shadow:0 8px 24px rgba(0,0,0,.25);outline:none}
+    .card:focus-visible{box-shadow:0 0 0 3px rgba(106,166,255,.55), 0 8px 24px rgba(0,0,0,.25)}
+    .card[disabled]{cursor:default;}
+
+    .face{position:absolute;inset:0;border-radius:inherit;overflow:hidden;backface-visibility:hidden}
+    .back{display:grid;place-items:center;background:radial-gradient(120px 100px at 50% 30%, #253168, #1b2550 60%, #121a35 100%)}
+    .back .paw{font-size:2.25rem;filter:drop-shadow(0 2px 6px rgba(0,0,0,.45))}
+
+    .front{transform:rotateY(180deg);background-size:cover;background-position:center}
+    .card.is-flipped{transform:rotateY(180deg)}
+
+    .legend{color:var(--muted);font-size:.9rem;margin:.75rem 0 1rem}
+
+    .win{position:fixed;inset:0;display:grid;place-items:center;background:rgba(10,14,30,.65);backdrop-filter:blur(4px)}
+    .win-card{background:var(--surface);border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:1.1rem;max-width:420px;box-shadow:0 12px 40px rgba(0,0,0,.45);text-align:center}
+    .win h2{margin:.2rem 0 .4rem;color:var(--ok)}
+    .hidden{display:none}
+
+    @media (prefers-reduced-motion: reduce){
+      .card{transition:none}
+    }
+  @media (max-width: 640px){
+      :root{ --card-min: 88px; }
+      header{ gap:.5rem; }
+      .controls{ width:100%; justify-content:space-between; }
+      .board{ gap:.6rem; }
+    }
+    @media (max-width: 420px){
+      :root{ --card-min: 78px; }
+      .board{ gap:.55rem; }
+      .btn{ width:100%; }
+      .pill{ width:100%; text-align:center; }
+    }
+    @media (max-width: 360px){
+      :root{ --card-min: 72px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🐱 Jogo da Memória — Gatinhos </h1>
+    <div class="controls">
+      <div class="pill" aria-live="polite">⏱ Tempo: <span id="time">00:00</span></div>
+      <button id="restart" class="btn" type="button">Reiniciar</button>
+    </div>
+  </header>
+
+  <main>
+    
+    <section id="board" class="board" aria-label="Tabuleiro do jogo da memória"></section>
+  </main>
+
+  <div id="win" class="win hidden" role="dialog" aria-modal="true">
+    <div class="win-card">
+      <h2>🎉 Parabéns!</h2>
+      <p>Você concluiu em <strong id="final-time">00:00</strong>.</p>
+      <button id="play-again" class="btn" type="button">Jogar novamente</button>
+    </div>
+  </div>
+
+  <script>
+    // ========= CONFIG =========
+    // Coloque 13 imagens (cat01.jpg ... cat13.jpg) dentro de /assets/cats/
+    // Se preferir outros nomes/pastas, ajuste o array uniqueImages abaixo.
+    const uniqueImages = Array.from({length: 14}, (_, i) => `assets/cats/cat${String(i+1).padStart(2,'0')}.jpg`);
+
+    // ========= ESTADO =========
+    const boardEl = document.getElementById('board');
+    const timeEl = document.getElementById('time');
+    const restartBtn = document.getElementById('restart');
+    const winEl = document.getElementById('win');
+    const finalTimeEl = document.getElementById('final-time');
+    const playAgainBtn = document.getElementById('play-again');
+
+    let deck = [];
+    let flipped = []; // array de botões atualmente virados
+    let lock = false; // trava enquanto anima
+    let matches = 0;  // pares encontrados
+
+    // Timer
+    let started = false;
+    let startTs = 0;
+    let rafId = null;
+
+    function formatTime(ms){
+      const total = Math.floor(ms/1000);
+      const mm = String(Math.floor(total/60)).padStart(2,'0');
+      const ss = String(total % 60).padStart(2,'0');
+      return `${mm}:${ss}`;
+    }
+
+    function tick(){
+      const elapsed = performance.now() - startTs;
+      timeEl.textContent = formatTime(elapsed);
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function startTimer(){
+      if(started) return;
+      started = true;
+      startTs = performance.now();
+      rafId = requestAnimationFrame(tick);
+    }
+
+    function stopTimer(){
+      if(rafId) cancelAnimationFrame(rafId);
+      rafId = null;
+    }
+
+    // ========= JOGO =========
+    function shuffle(array){
+      for(let i=array.length-1;i>0;i--){
+        const j = Math.floor(Math.random()*(i+1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    function buildDeck(){
+      const pairs = uniqueImages.flatMap(src => [src, src]); // 13 * 2 = 26
+      return shuffle(pairs);
+    }
+
+    function createCard(src, idx){
+      const btn = document.createElement('button');
+      btn.className = 'card';
+      btn.type = 'button';
+      btn.setAttribute('aria-label','Carta virada para baixo');
+      btn.dataset.src = src;
+      btn.dataset.index = idx;
+
+      const back = document.createElement('div');
+      back.className = 'face back';
+      const paw = document.createElement('span');
+      paw.className = 'paw';
+      paw.textContent = '🐾';
+      back.appendChild(paw);
+
+      const front = document.createElement('div');
+      front.className = 'face front';
+      front.style.backgroundImage = `url('${src}')`;
+
+      btn.append(back, front);
+      btn.addEventListener('click', () => onFlip(btn));
+      return btn;
+    }
+
+    function onFlip(card){
+      if(lock || card.disabled || card.classList.contains('is-flipped')) return;
+      if(!started) startTimer();
+
+      card.classList.add('is-flipped');
+      flipped.push(card);
+
+      if(flipped.length === 2){
+        checkMatch();
+      }
+    }
+
+    function checkMatch(){
+      const [a, b] = flipped;
+      const isMatch = a.dataset.src === b.dataset.src;
+      if(isMatch){
+        a.disabled = b.disabled = true;
+        a.setAttribute('aria-label','Par encontrado');
+        b.setAttribute('aria-label','Par encontrado');
+        flipped = [];
+        matches++;
+        if(matches === uniqueImages.length){
+          // vitória
+          stopTimer();
+          finalTimeEl.textContent = timeEl.textContent;
+          winEl.classList.remove('hidden');
+        }
+      }else{
+        lock = true;
+        setTimeout(()=>{
+          a.classList.remove('is-flipped');
+          b.classList.remove('is-flipped');
+          flipped = [];
+          lock = false;
+        }, 650);
+      }
+    }
+
+    function render(){
+      boardEl.innerHTML = '';
+      deck.forEach((src, i) => boardEl.appendChild(createCard(src, i)));
+    }
+
+    function reset(){
+      stopTimer();
+      started = false;
+      timeEl.textContent = '00:00';
+      flipped = [];
+      matches = 0;
+      lock = false;
+      winEl.classList.add('hidden');
+      deck = buildDeck();
+      render();
+    }
+
+    restartBtn.addEventListener('click', reset);
+    playAgainBtn.addEventListener('click', reset);
+
+    // Inicializa
+    reset();
+  </script>
+</body>
+</html>

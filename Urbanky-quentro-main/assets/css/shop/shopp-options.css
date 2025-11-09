@@ -1,0 +1,785 @@
+@import url(../footer.css);
+
+:root {
+  --gap: min(10px, 3vw);
+  --size16-2: min(16px, 2vw)
+}
+
+.hr {
+  padding-bottom: 10px;
+  border-bottom: dashed 1px
+}
+
+/* BUTTONS CHOOSE */
+.choose {
+  gap: 8px;
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center
+}
+
+.choose .btn {
+  gap: 4px;
+  height: 34px;
+  padding: 0 6px;
+  border: solid 1px;
+  border-radius: 180px;
+  width: min(200px, 100%);
+  background-color: inherit;
+}
+
+.choose .btn:disabled { display: none }
+
+/* .choose .btn:disabled {
+  pointer-events: none;
+  border: none !important;
+  text-shadow: none !important;
+  color: var(--disabled) !important;
+  background-color: var(--bg-paper) !important;
+  box-shadow: 0 0 8px var(--disabled) !important
+} */
+
+.choose .btn span,
+.choose .btn p { pointer-events: none }
+
+.choose .btn p {
+  color: inherit;
+  font-weight: 700;
+  font-size: var(--size16-3-74)
+}
+
+/* CONTENT - tickets-options */
+.tickets-options {
+  height: auto;
+  display: flex;
+  gap: var(--gap);
+  flex-direction: column
+}
+
+.tickets-options .icon {
+  gap: 4px;
+  height: 34px;
+  display: flex;
+  align-items: center
+}
+
+.tickets-options .icon p {
+  color: inherit;
+  font-weight: 700;
+  font-size: var(--size16-3-74)
+}
+
+/* CONTENT - tickets-options - Dates */
+.tickets-options .wrapper {
+  width: 100%;
+  display: flex;
+  padding: 10px 0;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box
+}
+
+.tickets-options .wrapper .prev,
+.tickets-options .wrapper .next {
+  top: 0;
+  z-index: 1;
+  width: 32px;
+  height: 100%;
+  display: flex;
+  cursor: pointer;
+  font-size: 32px;
+  position: absolute;
+  align-items: center;
+  justify-content: center
+}
+
+.tickets-options .wrapper .prev { left: 0 }
+.tickets-options .wrapper .next { right: 0 }
+
+.tickets-options .wrapper .dates {
+  z-index: 0;
+  display: flex;
+  width: fit-content;
+  text-align: center;
+  position: relative;
+  transition: var(--transition)
+}
+
+.tickets-options .wrapper .dates .date {
+  box-sizing: border-box;
+  flex-direction: column
+}
+
+.tickets-options .wrapper .dates .date p {
+  color: inherit;
+  text-align: center;
+  pointer-events: none;
+  box-sizing: border-box
+}
+
+.tickets-options .wrapper .dates .date .day { font-weight: 700 }
+
+.tickets-options .wrapper .dates .date.soon {
+  font-weight: 500;
+  justify-content: center
+}
+
+.tickets-options .wrapper .dates .date.soon,
+.tickets-options .wrapper .dates .date.active { pointer-events: none }
+/* End dates */
+
+/* CONTENT - tickets-options - Tickets and Boardings */
+.tickets-options .tickets {
+  width: 100%;
+  display: flex;
+  height: inherit;
+  flex-direction: column
+}
+
+.tickets-options .tickets,
+.tickets-options .boardings {
+  padding: 0 0 10px;
+  gap: var(--size20-5);
+  box-sizing: border-box;
+  transition: var(--transition)
+}
+
+.tickets-options .tickets.disabled,
+.tickets-options .boardings.disabled { display: none }
+
+.tickets-options .tickets .ticket,
+.tickets-options .boardings .boarding {
+  display: none;
+  box-sizing: border-box
+}
+
+.tickets-options .tickets .ticket.active,
+.tickets-options .boardings .boarding.active { display: grid }
+
+.tickets-options .tickets .ticket .values .rate,
+.tickets-options .tickets .ticket .values .installments,
+.tickets-options .tickets .boardings .boarding .seat .field .values .installments {
+  color: inherit;
+  font-size: 11px
+}
+
+.tickets-options .summary-tickets,
+.tickets-options .summary-boardings {
+  width: 100%;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--size16-3-74)
+}
+
+.tickets-options .summary-tickets .product-info,
+.tickets-options .summary-boardings .product-info {
+  width: 100%;
+  display: flex;
+  align-items: flex-start
+}
+
+.tickets-options .summary-products.disabled,
+.tickets-options .summary-tickets.disabled,
+.tickets-options .summary-boardings.disabled,
+.tickets-options .summary-boardings .summary-extra.disabled,
+.tickets-options .summary-boardings .add-extra.disabled { display: none }
+
+.tickets-options .summary-tickets .product-info p,
+.tickets-options .summary-boardings .product-info p {
+  width: 100%;
+  color: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  padding-left: 20px
+}
+
+.tickets-options .summary-boardings .summary-extra,
+.tickets-options .summary-boardings .add-extra {
+  align-self: flex-end;
+  width: calc(100% - ((var(--size16-3-74))));
+}
+
+.tickets-options .summary-boardings .summary-extra,
+.tickets-options .summary-boardings .extra {
+  height: auto;
+  box-sizing: border-box;
+  grid-gap: var(--size16-3-74)
+}
+
+.tickets-options .summary-boardings .summary-extra {
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: var(--size16-3-74)
+}
+
+.tickets-options .summary-boardings .extra {
+  width: 100%;
+  display: grid;
+  color: inherit;
+  border: dashed 1px;
+  padding: var(--size16-3);
+  grid-template-columns: 50px 1fr;
+  border-radius: var(--size16-3-74)
+}
+
+.tickets-options .summary-boardings .extra.disabled { display: none }
+
+.tickets-options .summary-boardings .extra h4.summary-title {
+  width: 100%;
+  grid-column: span 2;
+  margin-left: calc(50px + (var(--size16-3-74)))
+}
+
+.tickets-options .summary-boardings .extra .date {
+  width: 100%;
+  height: 50px;
+  display: flex;
+  color: inherit;
+  padding: 6px 0;
+  grid-column: 1;
+  text-align: center;
+  border-radius: 8px;
+  align-items: center;
+  pointer-events: none;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: center
+}
+
+.tickets-options .summary-boardings .extra .date p { color: inherit }
+
+.tickets-options .summary-boardings .extra .date .day {
+  font-size: 16px;
+  font-weight: 700
+}
+
+.tickets-options .summary-boardings .extra .date .week,
+.tickets-options .summary-boardings .extra .date .month { font-size: 9px }
+
+.tickets-options .summary-boardings .extra .extra-info {
+  gap: 16px;
+  width: 100%;
+  display: flex;
+  position: relative;
+  flex-direction: column
+}
+
+.tickets-options .summary-boardings .extra .extra-info .buttons {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: var(--size16-2);
+  box-sizing: border-box;
+  justify-content: space-between
+}
+
+.tickets-options .summary-boardings .extra .extra-info .buttons .edit,
+.tickets-options .summary-boardings .extra .extra-info .buttons .remove {
+  font-weight: 500;
+  background-color: transparent
+}
+
+.tickets-options .summary-boardings .extra .extra-info .buttons .edit {
+  border: solid 1px;
+  padding: 6px 16px;
+  border-radius: 180px;
+}
+
+.tickets-options .summary-boardings .extra .extra-info .buttons .remove {
+  padding: 8px;
+  border-radius: 50%
+}
+
+.tickets-options .summary-boardings .extra .extra-info .info-event,
+.tickets-options .summary-boardings .extra .extra-info .extra-passenger,
+.tickets-options .summary-boardings .extra .extra-info .extra-boarding {
+  gap: 4px;
+  display: flex;
+  color: inherit;
+  flex-direction: column;
+}
+
+.tickets-options .summary-boardings .extra .extra-info .info-event .event-name { width: 100% }
+
+.tickets-options .summary-boardings .extra .extra-info .info-event .address,
+.tickets-options .summary-boardings .extra .extra-info .extra-passenger p,
+.tickets-options .summary-boardings .extra .extra-info .extra-boarding p {
+  color: inherit;
+  font-size: 14px
+}
+
+.tickets-options .summary-boardings .add-extra {
+  border: dashed 1px;
+  border-radius: 180px;
+  gap: var(--size16-3-74);
+  background-color: transparent
+}
+
+.tickets-options .summary-boardings .btn span,
+.tickets-options .summary-boardings .btn p {
+  color: inherit;
+  pointer-events: none
+}
+
+.tickets-options .summary-boardings .btn p { font-weight: 700 }
+
+/* CONTENT - tickets-options - Tickets -Ticket */
+.tickets-options .tickets .ticket {
+  width: 100%;
+  color: inherit;
+  grid-gap: 10px;
+  box-sizing: border-box;
+  grid-template-columns: repeat(4, 1fr)
+}
+
+.tickets-options .tickets .ticket .values,
+.tickets-options .tickets .ticket .quantity { grid-column: 4 }
+
+.tickets-options .tickets .ticket .type {
+  gap: 10px;
+  width: 100%;
+  display: flex;
+  grid-column: span 3;
+  flex-direction: column
+}
+
+.tickets-options .tickets .ticket .values {
+  width: 100%;
+  display: flex;
+  grid-column: 4;
+  min-width: 100px;
+  max-width: 120px;
+  text-align: left;
+  height: max-content;
+  flex-direction: column
+}
+
+.tickets-options .tickets .ticket .values .price {
+  color: inherit;
+  font-weight: 500
+}
+
+.tickets-options .tickets .ticket .quantity {
+  display: flex;
+  color: inherit;
+  align-items: flex-start;
+  justify-content: space-between
+}
+
+.tickets-options .tickets .ticket .quantity .btn {
+  padding: 0;
+  width: 20px;
+  height: 20px;
+  font-size: 20px;
+  border-radius: 50%;
+  background-color: inherit
+}
+
+.tickets-options .tickets .ticket .quantity .qnt {
+  width: 56px;
+  height: 20px;
+  border: none;
+  outline: none;
+  color: inherit;
+  font-size: 18px;
+  padding: 1px 0 0;
+  text-align: center;
+  background-color: inherit
+}
+
+/* CONTENT - tickets-options - Boarding-points */
+.tickets-options .boardings {
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  flex-direction: column
+}
+
+.tickets-options .boardings .full-date {
+  display: flex;
+  align-items: center;
+  font-size: var(--size16-3-74)
+}
+
+.tickets-options .boardings .boarding-info {
+  gap: 10px;
+  display: flex;
+  text-align: justify;
+  flex-direction: column;
+  width: min(288px, 100%);
+}
+
+.tickets-options .boardings .boarding-info .address {
+  width: 100%;
+  color: inherit;
+  font-size: 14px
+}
+
+.tickets-options .boardings .boarding {
+  width: 100%;
+  height: 100%;
+  grid-gap: 8px;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.tickets-options .boardings .boarding .choice,
+.tickets-options .boardings .boarding .passenger-quest {
+  width: 100%;
+  grid-column: span 3;
+  font-size: var(--size16-3-74)
+}
+
+.tickets-options .boardings .boarding .passenger-quest { padding-top: var(--size16-3) }
+
+.tickets-options .boardings .boarding label { font-size: 13px }
+
+.tickets-options .boardings .boarding .seat,
+.tickets-options .boardings .boarding .seat .field,
+.tickets-options .boardings .boarding .point,
+.tickets-options .boardings .boarding .trips-content,
+.tickets-options .boardings .boarding .trips-content .trips-info,
+.tickets-options .boardings .boarding .trips-content .trips-info .trips,
+.tickets-options .boardings .boarding details {
+  width: 100%;
+  display: flex;
+  box-sizing: border-box;
+}
+
+.tickets-options .boardings .boarding .point,
+.tickets-options .boardings .boarding .trips-content,
+.tickets-options .boardings .boarding .trips-content .trips-info .trips,
+.tickets-options .boardings .boarding details {
+  min-height: 42px;
+  position: relative;
+  height: max-content;
+  transition: .3s all
+}
+
+.tickets-options .boardings .boarding .seat,
+.tickets-options .boardings .boarding .point,
+.tickets-options .boardings .boarding .trips-content { grid-column: span 3 }
+
+.tickets-options .boardings .boarding .seat .field,
+.tickets-options .boardings .boarding .trips-content .trips-info .trips,
+.tickets-options .boardings .boarding details { border-radius: 8px }
+
+.tickets-options .boardings .boarding .seat .field,
+.tickets-options .boardings .boarding details,
+.tickets-options .boardings .boarding .passenger .pcd .checkbox input { border: solid 1px }
+
+.tickets-options .boardings .boarding .seat {
+  gap: var(--size16-3);
+  flex-direction: column;
+  transition: var(--transition);
+  justify-content: space-between
+}
+
+.tickets-options .boardings .boarding .seat .field,
+.tickets-options .boardings .boarding .seat .field .check {
+  gap: 6px;
+  width: 100%;
+  display: flex;
+  align-items: center
+}
+
+.tickets-options .boardings .boarding .seat .field {
+  height: 100%;
+  padding: 6px;
+  max-height: 42px;
+}
+
+.tickets-options .boardings .boarding .seat .field .check .radio {
+  min-width: 20px;
+  min-height: 20px;
+  max-width: 20px;
+  max-height: 20px;
+}
+
+.tickets-options .boardings .boarding .seat .field .check .radio input:checked { pointer-events: none }
+.tickets-options .boardings .boarding .seat .field .check label { font-weight: 700 }
+
+.tickets-options .boardings .boarding .seat .field .values {
+  display: flex;
+  align-items: flex-end;
+  flex-direction: column
+}
+
+.tickets-options .boardings .boarding .seat .field .values .price { font-size: 14px }
+.tickets-options .boardings .boarding .seat .field .values .installments { font-size: 10px }
+
+.tickets-options .boardings .boarding .trips-content .trips-info {
+  width: 100%;
+  right: -120%;
+  position: absolute
+}
+
+.tickets-options .boardings .boarding .trips-content .trips-info.active { right: 0 !important }
+
+.tickets-options .boardings .boarding .point[disabled],
+.tickets-options .boardings .boarding .trips-content .trips-info[disabled] { pointer-events: none }
+
+.tickets-options .boardings .boarding .boarding-label {
+  left: 8px;
+  cursor: pointer;
+  position: absolute;
+  top: calc(50% - 7px);
+  transition: var(--transition)
+}
+
+.tickets-options .boardings .boarding details summary {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  cursor: pointer;
+  list-style: none;
+  min-height: 42px;
+  position: relative;
+  counter-reset: radios;
+  box-sizing: border-box
+}
+
+.tickets-options .boardings .boarding details summary::-webkit-details-marker { display: none }
+.tickets-options .boardings .boarding details summary:focus { outline: none }
+.tickets-options .boardings .boarding details summary::before { content: '' }
+
+.tickets-options .boardings .boarding details summary::after {
+  right: 6px;
+  content: '';
+  width: .8rem;
+  height: .5rem;
+  position: absolute;
+  top: calc(50% - 4px);
+  transform: rotateZ(90deg);
+  background-color: var(--secondary);
+  transition: transform ease-in-out .15s;
+  clip-path: polygon(100% 0%, 0 0%, 50% 100%)
+}
+
+.tickets-options .boardings .boarding details summary input {
+  margin: 0;
+  height: auto;
+  display: none;
+  cursor: pointer;
+  font-size: 14px;
+  appearance: none;
+  counter-increment: radios
+}
+
+.tickets-options .boardings .boarding details summary input:checked {
+  color: inherit;
+  display: inline;
+  --display: block
+}
+
+.tickets-options .boardings .boarding details summary input::after {
+  margin-top: 12px;
+  content: attr(title);
+  display: inline-block
+}
+
+.tickets-options .boardings .boarding details ul {
+  left: 0;
+  opacity: 0;
+  width: 100%;
+  height: auto;
+  padding: 10px 0;
+  overflow-y: auto;
+  max-height: 200px;
+  position: absolute;
+  border-radius: 8px;
+  box-sizing: border-box;
+  top: calc(100% + .5rem);
+  transition: var(--transition)
+}
+
+.tickets-options .boardings .boarding details ul::-webkit-scrollbar-thumb { border-radius: 20px }
+
+.tickets-options .boardings .boarding details ul::-webkit-scrollbar-track {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px
+}
+
+.tickets-options .boardings .boarding details ul li {
+  width: 100%;
+  display: flex;
+  list-style: none;
+  position: relative;
+  counter-reset: labels;
+  box-sizing: border-box;
+  background-color: inherit;
+  transition: var(--transition)
+}
+
+.tickets-options .boardings .boarding details ul li label {
+  width: 100%;
+  padding: 10px;
+  cursor: pointer;
+  position: relative;
+  box-sizing: border-box;
+  transition: var(--transition);
+  border-bottom: solid 1px var(--disabled)
+}
+
+.tickets-options .boardings .boarding details ul li.active { pointer-events: none }
+
+.tickets-options .boardings .boarding details[open] { z-index: 1 }
+.tickets-options .boardings .boarding details[open] summary::after { transform: rotateZ(0deg) }
+.tickets-options .boardings .boarding details[open] ul { opacity: 1 }
+
+.tickets-options .boardings .boarding details[open]~.boarding-label,
+.tickets-options .boardings .boarding .boarding-label.active {
+  top: 6px;
+  font-size: .7em
+}
+
+.tickets-options .boardings .boarding .passenger,
+.tickets-options .boardings .boarding .passenger .passenger-field {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between
+}
+
+.tickets-options .boardings .boarding .passenger {
+  grid-column: span 3;
+  gap: var(--size20-5);
+  padding-bottom: 10px;
+  width: min(300px, 100%)
+}
+
+.tickets-options .boardings .boarding .passenger .passenger-field {
+  width: 100%;
+  gap: var(--gap)
+}
+
+.tickets-options .boardings .boarding .passenger .passenger-field label {
+  font-weight: 700;
+  font-size: var(--size16-3-74)
+}
+
+.tickets-options .boardings .boarding .passenger .passenger-field input {
+  width: 100%;
+  outline: none;
+  font-size: 14px;
+  border: solid 1px;
+  border-radius: 8px;
+  box-sizing: border-box;
+  background-color: inherit;
+  padding: var(--size16-3-74);
+  transition: border .75s ease-in-out
+}
+
+/* .tickets-options .boardings .boarding .passenger .passenger-field input:focus { font-size: var(--size16-3-74) } */
+
+.tickets-options .boardings .boarding .passenger .pcd {
+  gap: 8px;
+  width: 100%;
+  display: flex;
+  align-items: center;
+}
+
+.tickets-options .boardings .boarding .passenger .pcd .checkbox {
+  min-width: 20px;
+  max-width: 20px;
+  min-height: 20px;
+  max-height: 20px
+}
+
+.tickets-options .boardings .boarding .passenger .pcd .checkbox input { display: block !important }
+
+.tickets-options .boardings .boarding .passenger .pcd p {
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.tickets-options .boardings .boarding .passenger .submit {
+  border-radius: 180px;
+  text-transform: none
+}
+
+
+
+@keyframes display-enable {
+  0% {
+    opacity: 0;
+    display: none
+  }
+
+  1% { display: flex }
+  100% { opacity: 1 }
+}
+
+@keyframes display-disable {
+  0% {
+    opacity: 1;
+    display: flex
+  }
+
+  99% { opacity: 0 }
+  100% { display: none }
+}
+
+@keyframes ticket-enable {
+  0% {
+    opacity: 0;
+    display: none
+  }
+
+  1% { display: grid }
+  100% { opacity: 1 }
+}
+
+@keyframes ticket-disable {
+  0% {
+    opacity: 1;
+    display: grid
+  }
+
+  99% { opacity: 0 }
+  100% { display: none }
+}
+
+
+
+/* RESPONSIVE */
+@media screen and (min-width: 425px) {
+  .tickets-options .tickets .ticket .values { grid-column: 3 }
+
+  .tickets-options .tickets .ticket .type,
+  .tickets-options .boardings .boarding .seat,
+  .tickets-options .boardings .boarding .point,
+  .tickets-options .boardings .boarding .trips-content { grid-column: span 2 }
+
+  .tickets-options .boardings .boarding .trips-content .trips-info { right: -170% }
+}
+
+@media screen and (min-width: 436px) {
+  .tickets-options .summary-tickets .product-info,
+  .tickets-options .summary-boardings .product-info { align-items: center }
+}
+
+@media screen and (min-width: 470px) {
+  .tickets-options .boardings .boarding .passenger { grid-column: span 2 }
+}
+
+@media screen and (min-width: 500px) {
+  .tickets-options .summary-boardings .extra .extra-info .buttons {
+    right: 0;
+    top: -30px;
+    width: max-content;
+    position: absolute
+  }
+}
+
+@media screen and (min-width: 535px) {
+  .tickets-options .boardings .boarding .seat { grid-column: 1 }
+  .tickets-options .boardings .boarding .point { grid-column: 2 }
+  .tickets-options .boardings .boarding .trips-content { grid-column: 3 }
+}
+
+@media screen and (min-width: 550px) {
+  .tickets-options .tickets,
+  .tickets-options .boardings { padding-left: var(--size20-5) }
+}

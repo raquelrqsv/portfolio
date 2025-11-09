@@ -1,0 +1,933 @@
+@import url(./styles.css);
+@import url(./accordion.css);
+
+header .container {
+  gap: 4px;
+  justify-content: space-between
+}
+
+.header-active { background: var(--bg-default) }
+
+nav ul, nav .menu {
+  display: flex;
+  align-items: center;
+  justify-content: space-between
+}
+
+nav ul { gap: 4px }
+
+nav .logo {
+  min-width: 115px;
+  width: min(150px, 30vw)
+
+}
+
+nav .logo svg {
+  width: 100%;
+  height: 100%;
+  display: flex;
+   display: none !important;
+}
+
+nav .menu ul .wallet a { gap: 4px }
+
+nav .menu ul .wallet a i { font-size: 14px }
+
+nav .menu ul .wallet-active a i { display: none }
+
+nav .menu ul .wallet[disabled] a {
+  cursor: auto;
+  pointer-events: none;
+  color: var(--text-ternary)
+}
+
+nav .menu ul li .btn.login {
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  background-color: var(--primary)
+}
+
+nav .menu.toogle,
+nav .menu-cart,
+nav .menu-accessibility,
+nav .menu-account {
+  top: 64px;
+  z-index: 2;
+  right: -100%;
+  height: auto;
+  padding: 8px 0;
+  overflow: hidden;
+  position: absolute;
+  box-sizing: border-box;
+  padding: var(--size16-3);
+  backdrop-filter: blur(8px);
+  transition: var(--transition);
+  -webkit-backdrop-filter: blur(8px);
+  background: #030303F0
+}
+
+nav .menu.toogle,
+nav .menu-cart,
+nav .menu-accessibility,
+nav .menu-account { width: min(430px, 100%) }
+nav .menu-account .disabled { display: none !important }
+
+nav .menu ul li .btn {
+  text-transform: uppercase;
+  color: var(--text-primary)
+}
+
+nav .menu.toogle ul {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow-y: scroll;
+  box-sizing: border-box;
+  flex-direction: column
+}
+
+nav .menu-accessibility .accessibility {
+  width: 100%;
+  display: flex;
+  text-align: justify;
+  align-items: center;
+  gap: var(--size16-3);
+  flex-direction: column;
+  /* color: var(--text-primary) */
+}
+
+nav .menu-accessibility .accessibility .top {
+  width: 100%;
+  display: grid;
+  justify-items: center;
+  grid-template-columns: 1fr 24px;
+}
+
+nav .menu-accessibility .accessibility .top i {
+  grid-column: 1;
+  font-size: var(--size60-13)
+}
+
+nav .menu-accessibility .accessibility .top .close {
+  grid-column: 2;
+  cursor: pointer;
+  align-self: flex-start;
+  color: var(--text-primary)
+}
+
+nav .menu-accessibility .accessibility .text {
+  display: flex;
+  align-items: center;
+  gap: var(--size16-3);
+  flex-direction: column;
+}
+
+nav .menu-accessibility .accessibility .text h3 { text-align: center }
+
+nav .btn.accessibility i { pointer-events: none }
+
+nav .menu-cart { padding-bottom: 0 }
+
+nav .menu-cart ul::-webkit-scrollbar { width: 3px }
+nav .menu-cart ul::-webkit-scrollbar-track { background: var(--bg-default) }
+nav .menu-cart ul::-webkit-scrollbar-thumb {
+  background: #333;
+  border-radius: 2px;
+  border: 1px solid #333
+}
+
+nav .menu-cart ul li {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size16-5);
+}
+
+nav .menu-cart ul li .divider {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(12, 1fr)
+}
+
+nav .menu-cart ul li .divider div:first-child {
+  height: 5px;
+  grid-column: span 2;
+  background-color: var(--ternary);
+}
+
+nav .menu-cart ul li .divider div:last-child {
+  height: 5px;
+  grid-column: span 10;
+  background-color: var(--secondary)
+}
+
+nav .menu-cart ul li .banner {
+  border-radius: 50%;
+  width: min(100px, 25vw);
+  height: min(100px, 25vw);
+  background: center var(--ternary);
+  background-size: 100%
+}
+
+nav .menu-cart ul li .event-info {
+  width: 100%;
+  display: flex;
+  position: relative;
+  gap: var(--size16-5);
+  flex-direction: column;
+  max-width: calc(100% - ((min(100px, 25vw) + 16px) + var(--size16-5)))
+}
+
+nav .menu-cart ul li .event-info .title {
+  display: flex;
+  flex-direction: column;
+}
+
+nav .menu-cart ul li .event-info .title .event-name {
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 18.75px
+}
+
+nav .menu-cart ul li .event-info .title p { font-size: 14px }
+
+nav .menu-cart ul li .event-info .btn-cancel {
+  top: 0;
+  right: 0;
+  padding: 8px;
+  cursor: pointer;
+  font-size: 24px;
+  position: absolute;
+  border-radius: 50%;
+  color: var(--ternary);
+  transition: var(--transition)
+}
+
+nav .menu-cart ul li .event-info .info {
+  gap: 20px;
+  width: 100%;
+  display: flex;
+}
+
+nav .menu-cart ul li .event-info .event-name {
+  gap: 20px;
+  width: 100%;
+  display: flex;
+  color: var(--bg-paper)
+}
+
+nav .menu-cart ul li .event-info .info .event-date {
+  width: 60px;
+  height: 62px;
+  display: flex;
+  overflow: hidden;
+  padding-top: 8px;
+  border-radius: 8px;
+  align-items: center;
+  box-sizing: border-box;
+  flex-direction: column;
+  justify-content: space-between;
+  background-color: var(--bg-paper)
+}
+
+nav .menu-cart ul li .event-info .info .event-date p {
+  font-size: 10px;
+  color: var(--bg-default);
+  text-transform: uppercase
+}
+
+nav .menu-cart ul li .event-info .info .event-date h4 {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--bg-default)
+}
+
+nav .menu-cart ul li .event-info .info .event-date .month {
+  width: 100%;
+  display: flex;
+  font-size: 10px;
+  font-weight: 500;
+  text-align: center;
+  align-items: center;
+  color: var(--bg-paper);
+  justify-content: center;
+  text-transform: uppercase;
+  background-color: var(--secondary)
+}
+
+nav .menu-cart ul li .event-info .info .more-info {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  width: calc(100% - (60px + var(--size16-5)))
+}
+
+nav .menu-cart ul li .event-info .info .more-info .event-address {
+  color: #999;
+  font-weight: 400;
+}
+
+nav .menu-cart ul li .event-info .info .more-info .btn-shop {
+  width: 100%;
+  border: none;
+  display: flex;
+  outline: none;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 8px;
+  align-items: center;
+  color: var(--bg-paper);
+  box-sizing: border-box;
+  justify-content: center;
+  font-size: var(--size16-5);
+  transition: var(--transition);
+  background-color: var(--secondary);
+  box-shadow: 2px 2px 8px var(--shadow)
+}
+
+nav .menu-cart .shopping.btn {
+  height: 28px;
+  font-weight: 700;
+  border-radius: 0;
+  text-transform: uppercase;
+  text-shadow: 0 0 5px var(--bg-default)
+}
+
+nav .menu-account { padding: 0 }
+
+nav .menu-account.unlogged {
+  width: 100%;
+  display: flex;
+  position: fixed;
+  align-items: center;
+  justify-content: center;
+  height: calc(100vh - 64px)
+}
+
+nav .menu-account form { justify-content: center }
+
+nav .menu-account .form-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--size16-5);
+  box-sizing: border-box;
+  flex-direction: column;
+  width: min(800px, 100%);
+  padding: var(--size24-5);
+  max-height: calc(100vh - 64px);
+  border-radius: var(--size16-5);
+  background-color: var(--bg-default);
+  box-shadow: 0 0 5px var(--bg-default),
+              0 0 10px var(--bg-default),
+              0 0 15px var(--bg-default),
+              0 0 20px var(--bg-default)
+}
+
+/* nav .menu-account .form-nav.active { display: flex } */
+
+nav .menu-account .form-nav .close {
+  display: flex;
+  cursor: pointer;
+  align-self: flex-end;
+  box-sizing: border-box;
+  color: var(--text-primary)
+}
+
+nav .menu-account .form-nav .nav-wrapper {
+  width: 100%;
+  display: flex;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  justify-content: center;
+  height: min(681px, calc(100vh - 66px))
+}
+
+nav .menu-account .form-nav .fields {
+  max-height: 60px;
+  box-sizing: border-box
+}
+
+nav .menu-account .form-nav .fields input[name="uf"] { text-transform: uppercase }
+nav .menu-account .form-nav .fields input[name="phone"] { padding-left: min(88px, 24vw) }
+
+nav .menu-account .form-nav .fields:last-child {
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  margin-top: var(--size16-5)
+}
+
+nav .menu-account .form-nav .fields:last-child .options {
+  display: flex;
+  width: min(390px, 100%);
+  justify-content: space-between
+}
+
+nav .menu-account .form-nav .fields:last-child .options a {
+  cursor: pointer;
+  transition: var(--transition)
+}
+
+nav .menu-account .form-nav .fields:last-child .options a.nav-login {
+  width: 100%;
+  text-align: center
+}
+
+nav .menu-account .form-nav .fields input {
+  font-size: var(--size16-5);
+  padding: var(--size24-5) var(--size24-5) calc((var(--size24-5)) / 2)
+}
+
+/* nav .menu-account .form-nav .fields label {
+  cursor: text;
+  top: var(--size24-5);
+  left: var(--size24-5);
+  color: var(--text-secondary)
+}
+
+nav .menu-account .form-nav .fields label.example {
+  font-size: .65em;
+  /* top: calc((var(--size24-5)) * 1.9) !important 
+}
+
+nav .menu-account .form-nav .fields input:focus~label,
+nav .menu-account .form-nav .fields input:valid~label {
+  color: var(--secondary);
+  transform: translateY(calc(-1 * (var(--size24-5)) * .8))
+} */
+
+nav .menu-account .form-nav .submit {
+  margin: 0 auto;
+  max-height: 60px;
+  padding: 16px 8px;
+  border-radius: 180px;
+  background: var(--secondary);
+  width: min(390px, 100%) !important;
+  box-shadow: 0 0 20px var(--secondary)
+}
+
+nav .menu-account .form-login,
+nav .menu-account .form-register {
+  position: absolute;
+  box-sizing: border-box;
+  transition: var(--transition);
+}
+
+nav .menu-account .form-login {
+  gap: var(--size24-5);
+  flex-direction: column;
+  width: min(390px, 100%);
+  transform: translateX(calc((max(800px, 100%)) * (-1)))
+}
+
+nav .menu-account .form-register  {
+  width: 100%;
+  flex-wrap: wrap;
+  overflow-y: auto;
+  gap: var(--size16-5);
+  transform: translateX(110%);
+  max-height: calc(100vh - 64px);
+  justify-content: space-between
+}
+
+nav .menu-account .form-register .fields input#register-phone { padding-left: calc(((var(--size24-5)) * 4)) }
+
+nav .menu-account .form-register .register-terms {
+  gap: 8px;
+  width: 100%;
+  display: flex;
+  align-items: center
+}
+
+nav .menu-account .form-register .register-terms .checkbox {
+  min-width: 20px;
+  max-width: 20px;
+  min-height: 20px;
+  max-height: 20px
+}
+
+nav .menu-account .form-register .register-terms .checkbox input {
+  display: block !important;
+  box-shadow: none !important
+}
+
+nav .menu-account .form-register .register-terms .checkbox div { background-color: var(--bg-paper) }
+
+nav .menu-account .form-register .register-terms a p { transition: var(--transition) }
+
+nav .menu-account .form-login.active,
+nav .menu-account .form-register.active { transform: translateX(0) }
+
+nav .menu-account .user {
+  display: flex;
+  flex-wrap: wrap;
+  /* align-items: center; */
+  /* gap: var(--size30-6); */
+  overflow-y: scroll;
+  justify-content: center;
+  height: calc(100vh - 64px);
+  background-color: var(--bg-paper)
+}
+
+nav .menu-account .user::-webkit-scrollbar { width: 4px }
+nav .menu-account .user::-webkit-scrollbar-track { background: var(--bg-paper) }
+
+nav .menu-account .user::-webkit-scrollbar-thumb {
+  border-radius: 2px;
+  background: #999;
+  border: 1px solid #999
+}
+
+/* nav .menu-account .user h1 {
+  width: 100%;
+  text-align: center;
+  font-size: var(--size24-5)
+}
+
+nav .menu-account .user .avatar {
+  display: flex;
+  border-radius: 50%;
+  align-items: center;
+  width: min(100px, 22vw);
+  justify-content: center;
+  height: min(100px, 22vw)
+}
+
+nav .menu-account .user .avatar span { font-size: var(--size80-13) }
+
+nav .menu-account .user .btns {
+  display: flex;
+  font-size: 14px;
+  align-items: center;
+  width: min(200px, 70vw);
+  justify-content: space-between
+}
+
+nav .menu-account .user .btns a {
+  cursor: pointer;
+  transition: var(--transition)
+}
+
+nav .menu-account .user .btns .exit {
+  gap: 8px;
+  display: flex;
+  font-size: 14px;
+  padding: 4px 8px;
+  text-transform: uppercase
+} */
+
+nav .menu-account .user .menu-user {
+  gap: 50px;
+  width: 100%;
+  padding: 50px 0;
+  flex-direction: column;
+}
+
+nav .menu-account .user .menu-user li {
+  gap: 20px;
+  width: 100%;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column
+}
+
+nav .menu-account .user .menu-user li .title {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0 var(--size20-5);
+  font-size: var(--size24-5)
+}
+
+nav .menu-account .user .menu-user li .options {
+  width: 100%;
+  display: flex;
+  box-sizing: border-box;
+  flex-direction: column
+}
+
+nav .menu-account .user .menu-user li .options .content-option {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: var(--size20-5);
+  max-height: var(--size70-13);
+  justify-content: space-between;
+  border-bottom: 1px solid var(--disabled)
+}
+
+nav .menu-account .user .menu-user li .options .content-option span { font-size: var(--size16-3-74) }
+
+nav .menu-account .user .menu-user li .options .content-option .btn {
+  border: 0;
+  padding: 0;
+  color: var(--secondary);
+  font-size: min(28px, 5vw);
+  background-color: inherit;
+  font-variation-settings: 'GRAD' 200
+}
+
+nav .menu-account .user .menu-user li .options .content-option.details { padding: 0 var(--size20-5) }
+
+nav .menu-account .user .menu-user li .options .content-option.details summary {
+  padding: var(--size20-5) 0;
+  max-height: var(--size70-13)
+}
+
+nav .menu-account .user .menu-user li .exit {
+  cursor: pointer;
+  font-weight: 900;
+  margin: 20px 20px 30px;
+}
+
+nav .menu-account .user .menu-user li .footer-menu {
+  gap: 12px;
+  width: 100%;
+  display: flex;
+  padding: 0 20px;
+  box-sizing: border-box;
+  flex-direction: column
+}
+
+nav .menu-account .user .menu-user li .footer-menu p {
+  font-size: 12px;
+  color: var(--text-secondary)
+}
+
+nav .menu.toogle ul li { width: 100% }
+nav .menu.toogle ul li .btn {
+  width: 100%;
+  border-radius: 0;
+  box-sizing: border-box
+}
+
+nav .menu-active { right: 0 !important }
+
+nav .icons-toogle {
+  gap: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between
+}
+
+nav .icons-toogle .accessibility,
+nav .icons-toogle .cart,
+nav .icons-toogle .account,
+nav .icons-toogle .toogle {
+  padding: 8px;
+  cursor: pointer;
+  font-size: 28px;
+  border-radius: 50%;
+  transition: var(--transition)
+}
+
+nav .icons-toogle .cart {
+  position: relative;
+  pointer-events: none
+}
+
+nav .icons-toogle .cart.active { pointer-events: all }
+
+nav .icons-toogle .cart .shopping-cart-length {
+  top: -4px;
+  right: -4px;
+  width: 18px;
+  height: 18px;
+  padding: 2px;
+  display: none;
+  font-size: 12px;
+  font-weight: 700;
+  position: absolute;
+  text-align: center;
+  border-radius: 50%;
+  font-family: 'Arial Black';
+  background-color: var(--secondary)
+}
+
+
+nav .icons-toogle .cart .btn {
+  top: 0;
+  left: 0;
+  padding: 0;
+  display: none;
+  position: absolute;
+  border-radius: 50%
+}
+
+nav .icons-toogle .active,
+nav .icons-toogle .logged {
+  padding: 8px;
+  cursor: pointer;
+  font-size: 28px;
+  color: var(--bg-default) !important;
+}
+
+nav .icons-toogle .cart.active .btn { display: flex }
+
+nav .icons-toogle .cart.active .shopping-cart-length {
+  display: flex;
+  align-items: center;
+  justify-content: center
+}
+
+
+/* CHANGE COLOR */
+/* Primary */
+.primary nav .logo svg g path { fill: var(--primary) }
+.primary nav .menu-account .user h1 { color: var(--primary) }
+
+.primary nav .form-nav .fields:last-child a { color: var(--primary) }
+
+.primary nav .menu-account .user .avatar,
+.primary nav .user .btns .exit{ background-color: var(--primary) }
+
+.primary nav .menu-cart .shopping {
+  background-color: var(--primary);
+  box-shadow: 0 0 10px var(--primary)
+}
+
+.primary nav .menu-accessibility .accessibility .top i,
+.primary nav .menu-accessibility .accessibility .top h2,
+.primary nav .icons-toogle .accessibility,
+.primary nav .icons-toogle .cart,
+.primary nav .icons-toogle .account,
+.primary nav .icons-toogle .toogle { color: var(--primary) }
+
+.primary nav .icons-toogle .active,
+.primary nav .icons-toogle .logged { background-color: var(--primary) }
+
+.primary nav .form-nav .submit {
+  background-color: var(--primary);
+  box-shadow: var(--shadow0010-primary)
+}
+
+/* Secondary */
+.secondary nav .logo svg g path { fill: var(--secondary) }
+.secondary nav .menu-account .user h1 { color: var(--secondary) }
+
+.secondary nav .form-nav .fields:last-child a { color: var(--secondary) }
+
+.secondary nav .menu-account .user .avatar,
+.secondary nav .user .btns .exit{ background-color: var(--secondary) }
+
+.secondary nav .menu-cart .shopping {
+  background-color: var(--secondary);
+  box-shadow: 0 0 10px var(--secondary)
+}
+
+.secondary nav .menu-accessibility .accessibility .top i,
+.secondary nav .menu-accessibility .accessibility .top h2,
+.secondary nav .icons-toogle .accessibility,
+.secondary nav .icons-toogle .cart,
+.secondary nav .icons-toogle .account,
+.secondary nav .icons-toogle .toogle { color: var(--secondary) }
+
+.secondary nav .icons-toogle .active,
+.secondary nav .icons-toogle .logged { background-color: var(--secondary) }
+
+.secondary nav .form-nav .submit {
+  background-color: var(--secondary);
+  box-shadow: var(--shadow0010-secondary)
+}
+
+.secondary nav .icons-toogle .cart .shopping-cart-length {
+  color: var(--bg-default);
+  background-color: var(--primary)
+}
+
+/* Ternary */
+.ternary nav .logo svg g path { fill: var(--ternary) }
+.ternary nav .menu-account .user h1 { color: var(--ternary) }
+
+.ternary nav .form-nav .fields:last-child a { color: var(--ternary) }
+
+.ternary nav .menu-account .user .avatar,
+.ternary nav .user .btns .exit{ background-color: var(--ternary) }
+
+.ternary nav .menu-cart .shopping {
+  background-color: var(--ternary);
+  box-shadow: 0 0 10px var(--ternary)
+}
+
+.ternary nav .menu-accessibility .accessibility .top i,
+.ternary nav .menu-accessibility .accessibility .top h2,
+.ternary nav .icons-toogle .accessibility,
+.ternary nav .icons-toogle .cart,
+.ternary nav .icons-toogle .account,
+.ternary nav .icons-toogle .toogle { color: var(--ternary) }
+
+.ternary nav .icons-toogle .active,
+.ternary nav .icons-toogle .logged { background-color: var(--ternary) }
+
+.ternary nav .form-nav .submit {
+  background-color: var(--ternary);
+  box-shadow: var(--shadow0010-ternary)
+}
+
+
+/* :HOVER */
+/* .desktop nav .menu-cart,
+.desktop nav .menu-account { border-bottom-left-radius: 16px } */
+
+.desktop nav .menu-cart ul li .event-info .info .more-info .btn-shop:hover {
+  box-shadow: var(--shadow0005-secondary),
+              var(--shadow0010-secondary),
+              var(--shadow0015-secondary),
+              var(--shadow0020-secondary),
+              var(--shadow0025-secondary)
+}
+
+/* Primary */
+.desktop.primary nav .menu .btn:hover,
+.desktop.primary nav .menu ul li .btn:hover,
+.desktop.primary nav .icons-toogle .accessibility:hover,
+.desktop.primary nav .icons-toogle .cart.active:hover,
+.desktop.primary nav .icons-toogle .account:hover,
+.desktop.primary nav .icons-toogle .toogle:hover  {
+  color: var(--text-secondary);
+  background-color: var(--primary);
+  box-shadow: var(--shadow0510-primary)
+}
+
+.desktop.primary nav .menu-account .form-register .register-terms a:hover p { color: var(--primary) }
+
+.desktop.primary nav .menu-account .form-nav .submit:hover,
+.desktop.primary nav .menu-cart .shopping:hover {
+  box-shadow: 0 0 5px var(--primary),
+              0 0 10px var(--primary),
+              0 0 15px var(--primary),
+              0 0 20px var(--primary);
+}
+
+.desktop.primary nav .form-nav .close:hover,
+.desktop.primary nav .form-nav .fields:last-child a:hover,
+.desktop.primary nav .user .btns a:hover {
+  font-weight: 700;
+  color: var(--bg-paper);
+  text-shadow: var(--shadow0005-primary),
+               var(--shadow0010-primary),
+               var(--shadow0015-primary)
+}
+
+.desktop.primary nav .user .btns .exit:hover {
+  color: var(--bg-paper);
+  box-shadow: var(--shadow0005-primary),
+               var(--shadow0010-primary),
+               var(--shadow0015-primary)
+}
+
+/* Secundary */
+.desktop.secondary nav .menu .btn:hover,
+.desktop.secondary nav .menu ul li .btn:hover,
+.desktop.secondary nav .icons-toogle .accessibility:hover,
+.desktop.secondary nav .icons-toogle .cart.active:hover,
+.desktop.secondary nav .icons-toogle .account:hover,
+.desktop.secondary nav .icons-toogle .toogle:hover {
+  color: var(--text-secondary);
+  background-color: var(--secondary);
+  box-shadow: var(--shadow0510-secondary)
+}
+
+.desktop.secondary nav .menu-account .form-register .register-terms a:hover p { color: var(--secondary) }
+
+.desktop.secondary nav .menu-account .form-nav .submit:hover,
+.desktop.secondary nav .menu-cart .shopping:hover {
+  box-shadow: 0 0 5px var(--secondary),
+              0 0 10px var(--secondary),
+              0 0 15px var(--secondary),
+              0 0 20px var(--secondary)
+}
+
+.desktop.secondary nav .form-nav .close:hover,
+.desktop.secondary nav .form-nav .fields:last-child a:hover,
+.desktop.secondary nav .user .btns a:hover {
+  font-weight: 700;
+  color: var(--bg-paper);
+  text-shadow: var(--shadow0005-secondary),
+               var(--shadow0010-secondary),
+               var(--shadow0015-secondary)
+}
+
+.desktop.secondary nav .user .btns .exit:hover {
+  color: var(--bg-paper);
+  box-shadow: var(--shadow0005-secondary),
+               var(--shadow0010-secondary),
+               var(--shadow0015-secondary)
+}
+
+/* Ternary */
+.desktop.ternary nav .menu .btn:hover,
+.desktop.ternary nav .menu ul li .btn:hover,
+.desktop.ternary nav .icons-toogle .accessibility:hover,
+.desktop.ternary nav .icons-toogle .cart.active:hover,
+.desktop.ternary nav .icons-toogle .account:hover,
+.desktop.ternary nav .icons-toogle .toogle:hover {
+  color: var(--text-secondary);
+  background-color: var(--ternary);
+  box-shadow: var(--shadow0510-ternary)
+}
+
+.desktop nav .menu-cart ul li .event-info .btn-cancel:hover {
+  color: var(--bg-default);
+  background-color: var(--ternary);
+  box-shadow: var(--shadow0005-ternary),
+              var(--shadow0010-ternary),
+              var(--shadow0015-ternary),
+              var(--shadow0020-ternary),
+              var(--shadow0025-ternary)
+}
+
+.desktop.ternary nav .menu-account .form-register .register-terms a:hover p { color: var(--ternary) }
+
+.desktop.ternary nav .menu-account .form-nav .submit:hover,
+.desktop.ternary nav .menu-cart .shopping:hover {
+  box-shadow: 0 0 5px var(--ternary),
+              0 0 10px var(--ternary),
+              0 0 15px var(--ternary),
+              0 0 20px var(--ternary)
+}
+
+.desktop.ternary nav .form-nav .close:hover,
+.desktop.ternary nav .form-nav .fields:last-child a:hover,
+.desktop.ternary nav .user .btns a:hover {
+  font-weight: 700;
+  color: var(--bg-paper);
+  text-shadow: var(--shadow0005-ternary),
+               var(--shadow0010-ternary),
+               var(--shadow0015-ternary)
+}
+
+.desktop.ternary nav .user .btns .exit:hover {
+  color: var(--bg-paper);
+  box-shadow: var(--shadow0005-ternary),
+               var(--shadow0010-ternary),
+               var(--shadow0015-ternary)
+}
+
+
+/* RESPONSIVE */
+@media screen and (min-width: 360px) {
+  nav .icons-toogle { gap: var(--size16-1) }
+  
+}
+
+@media screen and (min-width: 600px) {
+  nav .icons-toogle { gap: var(--size16-1) }
+  nav .menu-account .form-register { justify-content: space-between }
+  nav .menu-account .form-register .fields { width: calc(50% - ((var(--size24-5)) / 2)) }
+}
+
+@media screen and (min-width: 1180px) {
+  nav .menu {
+    gap: 4px;
+    display: flex;
+  }
+
+  nav .icons-toogle .toogle { display: none }
+}

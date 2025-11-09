@@ -1,0 +1,59 @@
+@import url(../footer.css);
+
+:root {
+  --width: min(290px, 100%);
+  --height: min(180px, 50vw);
+  --bg-amex: linear-gradient(45deg, #2386B0, #033449);
+  --bg-diners: linear-gradient(45deg, var(--bg-paper), var(--disabled));
+  --bg-elo: linear-gradient(45deg, #00F 0%, #000 80%);
+  --bg-hipercard: linear-gradient(45deg, #F00 0%, #600 80%);
+  --bg-jcb: linear-gradient(135deg, #007 0%, #00A 80%);
+  --bg-mastercard: linear-gradient(45deg, #F00, #FFAC11);
+  --bg-visa: linear-gradient(45deg, #007, #00A);
+}
+
+/* MINI-CARD */
+.mini-card, .flag {
+  width: 48px;
+  height: 32px;
+  display: flex;
+  font-size: 10px;
+  text-align: center;
+  border-radius: 8px;
+  align-items: center;
+  box-sizing: border-box;
+  justify-content: center;
+  text-transform: uppercase;
+  color: var(--text-primary);
+  box-shadow: var(--btn-icon-shadow);
+  text-shadow: 0 0 3px var(--disabled);
+  background-color: var(--text-ternary)
+}
+
+.mini-card img,
+.flag img { width: 70% }
+
+.mini-card.amex,
+.flag.amex { background: var(--bg-amex) }
+
+.mini-card.diners,
+.mini-card.discover,
+.flag.diners,
+.flag.discover { background: var(--bg-diners) }
+
+.mini-card.elo,
+.flag.elo { background: var(--bg-elo) }
+
+.mini-card.hipercard,
+.flag.hipercard { background: var(--bg-hipercard) }
+
+.mini-card.jcb,
+.flag.jcb { background: var(--bg-jcb) }
+
+.mini-card.mastercard,
+.mini-card.maestro,
+.flag.mastercard,
+.flag.maestro { background: var(--bg-mastercard) }
+
+.mini-card.visa,
+.flag.visa { background: var(--bg-visa) }

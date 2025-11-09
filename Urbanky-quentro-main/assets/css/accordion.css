@@ -1,0 +1,61 @@
+@import url(./footer.css);
+
+.accordion .details {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  overflow: hidden;
+  transition: .3s all;
+  gap: var(--size20-5);
+  box-sizing: border-box;
+  flex-direction: column
+}
+
+.accordion .details summary,
+.accordion .details .info {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  height: max-content;
+  box-sizing: border-box
+}
+
+.accordion .details summary {
+  cursor: pointer;
+  align-items: center;
+  box-sizing: border-box;
+  justify-content: space-between
+}
+
+.accordion .details summary h4,
+.accordion .details summary span,
+.accordion .details summary i {
+  color: inherit;
+  transition: .3s all;
+  pointer-events: none
+}
+
+.accordion .details summary i { transform: rotateZ(0) }
+
+.accordion .details .info {
+  cursor: text;
+  flex-direction: column
+}
+
+.accordion .details .info p {
+  color: inherit;
+  line-height: 1.3em;
+  text-align: justify;
+  font-size: var(--size16-3-74);
+  padding-bottom: var(--size20-5)
+}
+
+.accordion .details .info p.path {
+  display: flex;
+  align-items: center;
+  justify-content: space-between
+}
+
+.accordion .details .info p.path span { font-weight: 500 }
+
+.accordion .details[open] summary i { transform: rotateZ(180deg) }

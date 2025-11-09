@@ -1,0 +1,78 @@
+@import url(./footer.css);
+
+/* REGISTER */
+.form-register,
+.form-section {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center
+}
+
+.form-section { margin-bottom: var(--size80-13) }
+
+.form-section .register {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--size24-5);
+  box-sizing: border-box;
+  width: min(800px, 100%);
+  justify-content: center;
+  padding: var(--size24-5);
+  backdrop-filter: blur(8px);
+  margin-top: var(--size24-5);
+  border-radius: var(--size24-5);
+  -webkit-backdrop-filter: blur(8px);
+  background-color: var(--blur-default)
+}
+
+.form-section .register h1 {
+  width: 100%;
+  text-align: center;
+  font-size: var(--size40-10)
+}
+
+.form-section .register .fields input {
+  font-size: 16px;
+  padding: var(--size24-5) var(--size24-5) calc((var(--size24-5)) / 2);
+}
+
+.form-section .register .fields input[name="uf"] { text-transform: uppercase }
+.form-section .register .fields input[name="phone"] { padding-left: min(88px, 24vw) }
+
+.form-section .register .fields label {
+  cursor: text;
+  z-index: 1;
+  left: var(--size24-5);
+  top: calc((var(--size24-5) - ((var(--size24-5)) / 4)));
+}
+
+.form-section .register .fields label.example {
+  font-size: .75em;
+  color: var(--disabled);
+  transition: var(--transition);
+  top: calc((var(--size24-5)) * 1.5) !important
+}
+
+.form-section .register .submit { margin: 0 auto }
+
+
+
+/* CHANGE COLOR */
+/* Primary */
+.primary .form-section .register h1 { color: var(--primary) }
+
+/* Secondary */
+.secondary .form-section .register h1 { color: var(--secondary) }
+
+/* Ternary */
+.ternary .form-section .register h1 { color: var(--ternary) }
+
+
+
+/* RESPONSIVE */
+@media screen and (min-width: 600px) {
+  .form-section .register  { justify-content: space-between }
+  .form-section .register .fields  { width: calc(50% - ((var(--size24-5)) / 2)) }
+}
